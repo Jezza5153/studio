@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, MapPin, Users, Phone } from "lucide-react";
+import { OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 
 export const metadata: Metadata = {
     title: { absolute: "Reserveren bij De Tafelaar | Tafel boeken in Amersfoort" },
@@ -37,7 +38,7 @@ const reserverenFaqs = [
     },
     {
         question: "Hoe laat kan ik reserveren?",
-        answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag gesloten.",
+        answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag op aanvraag, voor groepen en besloten gezelschappen: neem daarvoor contact met ons op.",
     },
     {
         question: "Kan ik reserveren voor een grote groep?",
@@ -88,7 +89,7 @@ export default function ReserverenLayout({
                                 <CardTitle className="text-lg">Openingstijden</CardTitle>
                             </div>
                             <dl className="space-y-1 text-sm">
-                                <div className="flex justify-between"><dt>Ma t/m wo</dt><dd className="text-muted-foreground">Gesloten</dd></div>
+                                <div className="flex justify-between"><dt>Ma t/m wo</dt><dd><Link href={opAanvraag.href} className="font-medium text-primary underline underline-offset-4">{OP_AANVRAAG}</Link></dd></div>
                                 <div className="flex justify-between"><dt>Donderdag</dt><dd className="text-muted-foreground">17:00-23:00</dd></div>
                                 <div className="flex justify-between"><dt>Vrijdag</dt><dd className="text-muted-foreground">15:00-00:00</dd></div>
                                 <div className="flex justify-between"><dt>Zaterdag</dt><dd className="text-muted-foreground">15:00-00:00</dd></div>

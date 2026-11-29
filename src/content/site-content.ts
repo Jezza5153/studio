@@ -47,12 +47,27 @@ Kamp 8
   },
 };
 
+/**
+ * Ma t/m wo hebben we geen vaste openingstijden, maar openen we op aanvraag voor groepen en
+ * besloten gezelschappen (Jan, 30-11-2026: "in plaats van gesloten ... op aanvraag").
+ * Bewust NIET in de Restaurant JSON-LD (layout.tsx): daar staan alleen de uren waarop iedereen
+ * zonder afspraak binnen kan lopen, anders sturen Google en ChatGPT mensen voor een dichte deur.
+ */
+export const OP_AANVRAAG = "Op aanvraag";
+
+export const opAanvraag = {
+  tekst:
+    "Op maandag, dinsdag en woensdag openen we op aanvraag voor groepen, besloten feesten en zakelijke diners.",
+  href: "/verhuur-en-groepen",
+  linkLabel: "Vraag een datum aan",
+};
+
 export const openingHours = {
   title: "Openingstijden",
   schedule: [
-    { day: "Maandag", time: "Gesloten" },
-    { day: "Dinsdag", time: "Gesloten" },
-    { day: "Woensdag", time: "Gesloten" },
+    { day: "Maandag", time: OP_AANVRAAG },
+    { day: "Dinsdag", time: OP_AANVRAAG },
+    { day: "Woensdag", time: OP_AANVRAAG },
     { day: "Donderdag", time: "17:00 - 23:00" },
     { day: "Vrijdag", time: "15:00 - 00:00" },
     { day: "Zaterdag", time: "15:00 - 00:00" },
@@ -60,7 +75,7 @@ export const openingHours = {
   ],
   /** Korte weergave voor de footer */
   compact: [
-    { day: "Ma t/m wo", time: "Gesloten" },
+    { day: "Ma t/m wo", time: OP_AANVRAAG },
     { day: "Donderdag", time: "17:00 - 23:00" },
     { day: "Vr en za", time: "15:00 - 00:00" },
     { day: "Zondag", time: "17:00 - 23:00" },

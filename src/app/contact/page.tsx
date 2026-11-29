@@ -31,7 +31,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FaqList } from "@/components/faq-list";
-import { contactDetails, reservationFaq, openingHours } from "@/content/site-content";
+import { contactDetails, reservationFaq, openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { Phone, Info, MapPin, Mail } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
@@ -205,10 +205,17 @@ export default function ReserverenPage() {
                 {openingHours.schedule.map((s) => (
                   <li key={s.day} className="flex justify-between py-2">
                     <span className="font-medium text-foreground">{s.day}</span>
-                    <span className="tabular-nums">{s.time}</span>
+                    {s.time === OP_AANVRAAG ? (
+                      <Link href={opAanvraag.href} className="font-medium text-primary underline underline-offset-4">
+                        {s.time}
+                      </Link>
+                    ) : (
+                      <span className="tabular-nums">{s.time}</span>
+                    )}
                   </li>
                 ))}
               </ul>
+              <p className="text-xs text-foreground mt-3">{opAanvraag.tekst}</p>
               {openingHours.footer && (
                 <p className="text-xs text-muted-foreground mt-3">{openingHours.footer}</p>
               )}

@@ -45,7 +45,7 @@ const faqs = [
     },
     {
         question: "Kan ik De Tafelaar ook overdag huren?",
-        answer: "Ja, overdag en 's avonds. Zakelijk of prive, in overleg is veel mogelijk, ook op dinsdag en woensdag als we gesloten zijn.",
+        answer: "Ja, overdag en 's avonds. Zakelijk of prive, in overleg is veel mogelijk. Op maandag, dinsdag en woensdag zijn we op aanvraag open: dan openen we de zaak speciaal voor jullie feest.",
     },
     {
         question: "Wat voor feesten organiseren jullie?",
@@ -123,8 +123,8 @@ export default async function FeestlocatieAmersfoortPage() {
                                 </div>
                             </CardHeader>
                             <CardContent className="text-sm text-muted-foreground">
-                                Ook op dinsdag en woensdag in overleg. Zakelijk of prive, wij maken
-                                het mogelijk.
+                                Maandag t/m woensdag op aanvraag: dan openen we de zaak speciaal
+                                voor jullie. Zakelijk of prive, wij maken het mogelijk.
                             </CardContent>
                         </Card>
                     </div>

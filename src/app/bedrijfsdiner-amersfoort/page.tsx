@@ -41,7 +41,7 @@ const faqs = [
     },
     {
         question: "Kunnen we overdag een bedrijfslunch doen?",
-        answer: "Ja, overdag is het restaurant beschikbaar voor zakelijke lunches, vergaderingen met eten, of teamdagen. Ook op dinsdag en woensdag, als het restaurant gesloten is, in overleg.",
+        answer: "Ja, overdag is het restaurant beschikbaar voor zakelijke lunches, vergaderingen met eten, of teamdagen. Op maandag, dinsdag en woensdag zijn we op aanvraag open, dan openen we speciaal voor jullie team.",
     },
     {
         question: "Wat kost een bedrijfsdiner?",
@@ -157,7 +157,7 @@ export default async function BedrijfsdinerAmersfoortPage() {
                             </p>
                             <p>
                                 Het restaurant is ook overdag beschikbaar voor zakelijke lunches,
-                                vergaderingen met eten of teamdagen. Op dinsdag en woensdag in overleg.
+                                vergaderingen met eten of teamdagen. Maandag t/m woensdag op aanvraag.
                                 Wij denken mee over de invulling zodat jullie alleen nog maar hoeven
                                 aan te schuiven.
                             </p>

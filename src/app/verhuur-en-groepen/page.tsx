@@ -40,8 +40,8 @@ const faqs = [
     answer: "Vanaf 7 personen serveren we een Chef's Choice: een rijke selectie borrelplanken, koude en warme gerechten om te delen. Prijs: €48 per persoon. Optioneel bijpassend wijnarrangement voor €28 p.p.",
   },
   {
-    question: "Kan ik De Tafelaar ook overdag of op dinsdag en woensdag huren?",
-    answer: "Ja, in overleg is veel mogelijk. Neem contact met ons op om de mogelijkheden te bespreken voor overdag of buiten onze reguliere openingstijden.",
+    question: "Kan ik De Tafelaar ook overdag of op maandag, dinsdag of woensdag huren?",
+    answer: "Ja. Op maandag, dinsdag en woensdag zijn we op aanvraag open: dan openen we de zaak speciaal voor jullie groep, besloten feest of zakelijk diner. Overdag is ook veel mogelijk. Neem contact met ons op om een datum en de mogelijkheden te bespreken.",
   },
   {
     question: "Houden jullie rekening met allergieën en dieetwensen?",

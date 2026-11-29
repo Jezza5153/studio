@@ -9,7 +9,7 @@ import { ReserveerButton } from "@/components/reserveer-button";
 import { Kicker, SectionLabel, Chip, Sticker, Ticker } from "@/components/compositie";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 import { MAANDEN, huidigeMaandIndex, seizoenLabel } from "@/lib/seizoen";
-import { homeContent, makers, makersIntro, contactDetails, openingHours } from "@/content/site-content";
+import { homeContent, makers, makersIntro, contactDetails, openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { persMedia } from "@/content/pers";
 import { kerstdiner, kerstdinerActief, KERSTDINER_PAD } from "@/content/kerstdiner";
 
@@ -67,7 +67,7 @@ function buildHomeFaqs(g: GoogleRating) {
     },
     {
       question: "Wat zijn de openingstijden van De Tafelaar?",
-      answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag gesloten.",
+      answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag op aanvraag, voor groepen, besloten feesten en zakelijke diners.",
     },
     {
       question: "Kan ik De Tafelaar huren voor een feest?",
@@ -543,7 +543,15 @@ export default async function Home() {
                 {openingHours.schedule.map((row) => (
                   <tr key={row.day} className="border-b border-dashed border-border last:border-b-0">
                     <td className="px-6 py-2.5">{row.day}</td>
-                    <td className={`px-6 py-2.5 text-right font-semibold tabular-nums ${row.time === "Gesloten" ? "text-primary" : ""}`}>{row.time}</td>
+                    <td className="px-6 py-2.5 text-right font-semibold tabular-nums">
+                      {row.time === OP_AANVRAAG ? (
+                        <Link href={opAanvraag.href} className="text-primary underline underline-offset-4">
+                          {row.time}
+                        </Link>
+                      ) : (
+                        row.time
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

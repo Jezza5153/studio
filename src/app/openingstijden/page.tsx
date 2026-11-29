@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { MapPin, Phone } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
-import { openingHours } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { KerstdinerMelding } from "@/components/kerstdiner-melding";
 import { kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
 
@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: { absolute: "Openingstijden De Tafelaar Amersfoort | Wanneer open?" },
   description:
-    "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00, ma t/m wo gesloten. Reserveer online of bel ons.",
+    "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00. Ma t/m wo op aanvraag voor groepen. Reserveer online.",
   alternates: {
     canonical: "/openingstijden",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
     title: "Openingstijden De Tafelaar Amersfoort | Wanneer Open",
     description:
-      "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00, ma t/m wo gesloten. Reserveer online of bel ons.",
+      "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00. Ma t/m wo op aanvraag voor groepen. Reserveer online.",
   },
   keywords: [
     "openingstijden de tafelaar",
@@ -41,7 +41,12 @@ function buildFaqs() {
   {
     question: "Wanneer is De Tafelaar open?",
     answer:
-      "De Tafelaar is open op donderdag van 17:00 tot 23:00, op vrijdag en zaterdag van 15:00 tot 00:00 en op zondag van 17:00 tot 23:00. Op maandag, dinsdag en woensdag zijn wij gesloten.",
+      "De Tafelaar is open op donderdag van 17:00 tot 23:00, op vrijdag en zaterdag van 15:00 tot 00:00 en op zondag van 17:00 tot 23:00. Op maandag, dinsdag en woensdag openen we op aanvraag voor groepen, besloten feesten en zakelijke diners.",
+  },
+  {
+    question: "Kan ik op maandag, dinsdag of woensdag bij De Tafelaar terecht?",
+    answer:
+      "Ja, op aanvraag. Op die dagen hebben we geen vaste openingstijden, maar openen we graag voor een groep, een besloten feest of een zakelijk diner. Dan openen we de zaak speciaal voor jullie. Vraag een datum aan via de pagina Verhuur en groepen of bel +31 6 341 279 32.",
   },
   {
     question: "Is De Tafelaar open op feestdagen?",
@@ -133,13 +138,28 @@ export default function OpeningstijdenPage() {
                   <li key={item.day} className="flex justify-between items-center py-4">
                     <span className="font-semibold text-base sm:text-lg">{item.day}</span>
                     <div className="text-right">
-                      <span className="text-base sm:text-lg text-muted-foreground">{item.time}</span>
+                      {item.time === OP_AANVRAAG ? (
+                        <Link
+                          href={opAanvraag.href}
+                          className="text-base sm:text-lg font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+                        >
+                          {item.time}
+                        </Link>
+                      ) : (
+                        <span className="text-base sm:text-lg text-muted-foreground">{item.time}</span>
+                      )}
                     </div>
                   </li>
                 ))}
               </ul>
             </CardContent>
-            <CardFooter className="border-t-2 border-foreground bg-secondary p-4">
+            <CardFooter className="flex-col gap-2 border-t-2 border-foreground bg-secondary p-4">
+              <p className="text-sm text-foreground text-center w-full">
+                {opAanvraag.tekst}{" "}
+                <Link href={opAanvraag.href} className="font-semibold text-primary underline underline-offset-4">
+                  {opAanvraag.linkLabel}
+                </Link>
+              </p>
               <p className="text-sm text-muted-foreground text-center w-full">{openingHours.footer}</p>
             </CardFooter>
           </Card>
