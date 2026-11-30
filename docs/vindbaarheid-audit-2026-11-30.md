@@ -48,7 +48,7 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 24 | VA-21b | Parking advice + menu season date | WAIT-JEREMY | Jeremy Q-A, Q-B | |
 | 25 | VA-19b | Publish the kerstmenu | WAIT-JEREMY | Jeremy Q-C | |
 | 26 | VA-30 | Merge weak landing pages (301) + footer to ~6 links | WAIT-DATE | Dec core update done + Jeremy Q-D | |
-| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes (e02dd87). P-02 /bedrijfsdiner 82 -> 88 (H1 with Amersfoort, description with kerstborrel + ma-wo, hours from site-content instead of hardcoded, real zaal photo); blocked on Jan Q1-Q6, Jeremy Q-A (parking), group quotes (8e8bda4). P-03 /feestlocatie 69 -> 84 (title 54 chars, H1 "Feestlocatie in Amersfoort", facts-first opening line, hours from site-content, real reception photo); blocked on Jan Q1-Q6, Q-A, group quotes. Next: P-04 /prive-diner |
+| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes (e02dd87). P-02 /bedrijfsdiner 82 -> 88 (H1 with Amersfoort, description with kerstborrel + ma-wo, hours from site-content instead of hardcoded, real zaal photo); blocked on Jan Q1-Q6, Jeremy Q-A (parking), group quotes (8e8bda4). P-03 /feestlocatie 69 -> 84 (title 54 chars, H1 "Feestlocatie in Amersfoort", facts-first opening line, hours from site-content, real reception photo); blocked on Jan Q1-Q6, Q-A, group quotes (747345e). P-04 /prive-diner 75 -> 83 ("Privé" with accent in title/H1/FAQ/body, H1 with Amersfoort, facts-first description, hours from site-content, zaal photo shared with /bedrijfsdiner); blocked on Jan Q1-Q6 (hire terms: this page should own "besloten diner" with its own terms), Q-A, a photo of its own, group quotes. Note: public/pics/verhuur1-4.jpg are social graphics with text overlays, unused, not fit as page photos. Next: P-05 /openingstijden |
 
 ## Item cards
 
@@ -289,7 +289,7 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 | /verhuur-en-groepen | 52 | 88 (30 Nov, after VA-11b/13/14a/20/32 + P-01) | Jan Q1-Q6 (hire terms, prices, reply time: +6); real group-organiser quotes (+5) |
 | /feestlocatie-amersfoort | 50 | 84 (30 Nov, after VA-11b/32 + P-03) | Jan Q1-Q6, Q-A parking, group quotes |
 | /bedrijfsdiner-amersfoort | 46 | 88 (30 Nov, after VA-11b/13/14d/32 + P-02) | Jan Q1-Q6 (reply promise, prices), Q-A parking, group quotes |
-| /prive-diner-amersfoort | 44 | | |
+| /prive-diner-amersfoort | 44 | 83 (30 Nov, after VA-11b/14e/32 + P-04) | Jan Q1-Q6 (own hire terms), Q-A parking, own photo, group quotes |
 
 ## Landing-page verdicts (for VA-30)
 

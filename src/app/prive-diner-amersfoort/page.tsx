@@ -7,26 +7,35 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Lock, ChefHat, Wine } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { Kruimelpad } from "@/components/kruimelpad";
+import Image from "next/image";
+import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
+const openUren = openingHours.compact
+    .filter((item) => item.time !== OP_AANVRAAG)
+    .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+    .join(", ");
 
 export const dynamic = "force-static";
 export const revalidate = 3600; // Google rating/review count refresh hourly (synced by /api/cron/ingest-reviews)
 
 export const metadata: Metadata = {
-    title: { absolute: "Prive Diner Amersfoort | Private Dining bij De Tafelaar" },
+    title: { absolute: "Privé diner Amersfoort | Besloten tafelen bij De Tafelaar" },
     description:
-        "Prive diner in Amersfoort? De Tafelaar biedt private dining met shared dining concept. Exclusief tafelen voor groepen, op de Kamp in het centrum.",
+        "Privé of besloten diner in Amersfoort: huur De Tafelaar af voor je groep. 50-60 gasten zittend, ma t/m wo op aanvraag, Chef's Choice €48 p.p.",
     alternates: {
         canonical: "/prive-diner-amersfoort",
     },
     openGraph: {
         ...sharedOpenGraph,
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
-        title: "Prive Diner Amersfoort | Private Dining bij De Tafelaar",
+        title: "Privé diner Amersfoort | Besloten tafelen bij De Tafelaar",
         description:
-            "Private dining met shared dining concept. Exclusief tafelen voor groepen bij De Tafelaar op de Kamp.",
+            "Privé of besloten diner in Amersfoort: huur De Tafelaar af voor je groep. 50-60 gasten zittend, ma t/m wo op aanvraag.",
     },
     keywords: [
         "prive diner amersfoort",
+        "besloten diner amersfoort",
         "private dining amersfoort",
         "exclusief diner amersfoort",
         "intiem groepsdiner amersfoort",
@@ -37,10 +46,10 @@ export const metadata: Metadata = {
 const faqs = [
     {
         question: "Kan ik De Tafelaar exclusief afhuren?",
-        answer: "Ja, voor prive diners kun je (een deel van) het restaurant exclusief afhuren. Neem contact op voor mogelijkheden en beschikbaarheid.",
+        answer: "Ja, voor privé diners kun je (een deel van) het restaurant exclusief afhuren. Neem contact op voor mogelijkheden en beschikbaarheid.",
     },
     {
-        question: "Hoeveel gasten voor een prive diner?",
+        question: "Hoeveel gasten voor een privé diner?",
         answer: "Vanaf 7 personen werken we met Chef's Choice. Voor exclusieve afsluitingen is het restaurant geschikt tot ~100 personen.",
     },
     {
@@ -84,7 +93,7 @@ export default async function PriveDinerAmersfoortPage() {
                         Private Dining in Amersfoort
                     </p>
                     <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
-                        Prive diner bij De Tafelaar
+                        Privé diner in Amersfoort bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
                         Privé diner in Amersfoort: huur De Tafelaar af voor je groep. 50 tot 60
@@ -145,6 +154,21 @@ export default async function PriveDinerAmersfoortPage() {
                     </div>
                 </section>
 
+                {/* Echte foto van de zaal met een groep aan lange tafels (P-04; ook op /bedrijfsdiner) */}
+                <figure className="max-w-3xl mx-auto mb-12 overflow-hidden border-2 border-foreground">
+                    <Image
+                        src="/pics/zaal-gasten.jpg"
+                        alt="Een groep aan lange tafels in de zaal van De Tafelaar, met wandlampen en planten"
+                        width={1024}
+                        height={438}
+                        sizes="(max-width: 768px) 100vw, 768px"
+                        className="w-full h-auto"
+                    />
+                    <figcaption className="bg-white px-4 py-2 text-sm text-muted-foreground">
+                        De zaal van De Tafelaar met lange tafels voor een groep.
+                    </figcaption>
+                </figure>
+
                 {/* Content */}
                 <section className="max-w-3xl mx-auto mb-12">
                     <Card className="border-2 border-foreground p-6 sm:p-8">
@@ -153,7 +177,7 @@ export default async function PriveDinerAmersfoortPage() {
                         </h2>
                         <div className="space-y-4 text-muted-foreground">
                             <p>
-                                Een prive diner bij De Tafelaar is intiem tafelen in het hart van
+                                Een privé diner bij De Tafelaar is intiem tafelen in het hart van
                                 Amersfoort. Op de Kamp, een van de mooiste plekken van de stad,
                                 bieden wij private dining met ons unieke shared dining concept.
                             </p>
@@ -175,8 +199,7 @@ export default async function PriveDinerAmersfoortPage() {
                                 lopen, of korter met bus, fiets of taxi. Parkeergarage Beestenmarkt
                                 is op 2 minuten loopafstand. Met een {g.ratingText} op Google en {g.countText} reviews
                                 is De Tafelaar een van de best beoordeelde restaurants in Amersfoort.
-                                Regulier geopend op donderdag en zondag (17:00-23:00) en vrijdag en zaterdag
-                                (vanaf 15:00); op andere dagen in overleg.
+                                Regulier geopend op {openUren}; maandag t/m woensdag op aanvraag.
                             </p>
                         </div>
                     </Card>
