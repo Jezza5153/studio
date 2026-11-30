@@ -9,7 +9,7 @@ import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
 import { Kruimelpad } from "@/components/kruimelpad";
 import Image from "next/image";
-import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, groepen, euro } from "@/content/site-content";
 
 // "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
 const openUren = openingHours.compact
@@ -29,7 +29,7 @@ export const revalidate = 3600; // Google rating/review count refresh hourly (sy
 export const metadata: Metadata = {
     title: { absolute: "Bedrijfsdiner Amersfoort | Zakelijk Dineren bij De Tafelaar" },
     description:
-        "Bedrijfsdiner, kerstborrel of personeelsfeest in Amersfoort: 50-60 gasten zittend, tot 100 staand. Chef's Choice €48 p.p., ma t/m wo op aanvraag.",
+        `Bedrijfsdiner, kerstborrel of personeelsfeest in Amersfoort: ${groepen.capaciteit}. Chef's Choice €48 p.p., ma t/m wo op aanvraag.`,
     alternates: {
         canonical: "/bedrijfsdiner-amersfoort",
     },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
         title: "Bedrijfsdiner Amersfoort | Zakelijk Dineren bij De Tafelaar",
         description:
-            "Bedrijfsdiner, kerstborrel of personeelsfeest bij De Tafelaar in Amersfoort: 50-60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag.",
+            `Bedrijfsdiner, kerstborrel of personeelsfeest bij De Tafelaar in Amersfoort: ${groepen.capaciteit}. Ma t/m wo op aanvraag.`,
     },
     keywords: [
         "bedrijfsdiner amersfoort",
@@ -61,7 +61,7 @@ const faqs = [
     },
     {
         question: "Wat kost een bedrijfsdiner?",
-        answer: "Chef's Choice arrangement is EUR 48 p.p. Met wijnarrangement EUR 28 p.p. extra. Maatwerk mogelijk voor grotere groepen.",
+        answer: `Chef's Choice arrangement is €48 p.p., met wijnarrangement €28 p.p. extra. Voor een borrel is er een drankarrangement vanaf ${euro(groepen.drankarrangementen[0].prijs)} p.p. per uur. De hele zaak afhuren kost ${groepen.zaalhuur}, bovenop eten en drinken; maatwerk is mogelijk.`,
     },
     {
         question: "Zijn er presentatiemogelijkheden?",
@@ -103,8 +103,8 @@ export default async function BedrijfsdinerAmersfoortPage() {
                         Bedrijfsdiner in Amersfoort bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-                        Bedrijfsdiner in Amersfoort voor teams en relaties: 50 tot 60 gasten
-                        zittend, tot 100 staand. Chef&apos;s Choice vanaf 7 personen voor €48 p.p.
+                        Bedrijfsdiner in Amersfoort voor teams en relaties: {groepen.capaciteit}.
+                        Chef&apos;s Choice vanaf 7 personen voor €48 p.p.
                         Ma t/m wo op aanvraag, dan openen we speciaal voor jullie team. Informeel,
                         smaakvol en centraal op de Kamp.
                     </p>
@@ -225,7 +225,7 @@ export default async function BedrijfsdinerAmersfoortPage() {
                         <div className="space-y-4 text-muted-foreground">
                             <p>
                                 Vier de kerstborrel of het personeelsfeest aan lange tafels met gerechten om
-                                te delen. We ontvangen 50 tot 60 collega&apos;s zittend, of tot 100 voor een
+                                te delen. We ontvangen {groepen.zittend} collega&apos;s zittend, of tot {groepen.staand} voor een
                                 staande borrel.
                             </p>
                             <ul className="list-disc space-y-2 pl-5">
@@ -234,12 +234,20 @@ export default async function BedrijfsdinerAmersfoortPage() {
                                     charcuterie- en kaasplank voor €12,50 p.p.
                                 </li>
                                 <li>
+                                    <strong className="text-foreground">Drank:</strong> een borrelarrangement,{" "}
+                                    {groepen.drankarrangementen[0].naam} voor {euro(groepen.drankarrangementen[0].prijs)} of{" "}
+                                    {groepen.drankarrangementen[1].naam.toLowerCase()} voor{" "}
+                                    {euro(groepen.drankarrangementen[1].prijs)} p.p. per uur (met{" "}
+                                    {groepen.drankarrangementen[1].inclusief}).
+                                </li>
+                                <li>
                                     <strong className="text-foreground">Diner:</strong> de Chef&apos;s Choice
                                     voor €48 p.p. vanaf 7 personen, met een wijnarrangement voor €28 p.p.
                                 </li>
                                 <li>
-                                    <strong className="text-foreground">De hele zaak voor jullie:</strong> op
-                                    maandag t/m woensdag openen we op aanvraag speciaal voor jullie team.
+                                    <strong className="text-foreground">De hele zaak voor jullie:</strong> vanaf{" "}
+                                    {euro(groepen.afhurenVanaf)} zaalhuur per dagdeel. Op maandag t/m woensdag openen we op
+                                    aanvraag speciaal voor jullie team.
                                 </li>
                                 {kerstdinerActief() && (
                                     <li>

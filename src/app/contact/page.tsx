@@ -31,7 +31,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { FaqList } from "@/components/faq-list";
-import { contactDetails, reservationFaq, openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
+import { contactDetails, reservationFaq, openingHours, OP_AANVRAAG, opAanvraag, groepen } from "@/content/site-content";
 import { Phone, Info, MapPin, Mail } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
@@ -48,8 +48,8 @@ const bijgewerkt = new Date(`${openingHours.bijgewerkt}T12:00:00Z`).toLocaleDate
 });
 
 // --- FAQ override for "grote groep" (module-level for JSON-LD) ---
-const GROEP_ANTWOORD =
-  "Vanaf 7 personen hebben wij een chef's choice arrangement. Reserveer hier eventueel meerdere tafels voor en bel/mail ons bij uitzonderingen, dieetwensen of andere bijzonderheden. Bij opmerkingen krijgen we niet meteen een melding namelijk en kunnen we er misschien geen rekening mee houden.";
+// De regel voor 7+ komt uit site-content (groepen.regelVanaf7, VA-15); de praktische tip blijft hier.
+const GROEP_ANTWOORD = `${groepen.regelVanaf7} Bel of mail ons bij uitzonderingen, dieetwensen of andere bijzonderheden: van een opmerking bij de reservering krijgen we niet meteen een melding, dus misschien kunnen we er dan geen rekening mee houden.`;
 
 const modifiedFaq = reservationFaq.map((item) =>
   item.question?.toLowerCase().includes("grote groep reserveren")

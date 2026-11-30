@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, MapPin, Users, Phone } from "lucide-react";
-import { openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, opAanvraag, groepen } from "@/content/site-content";
 
 // Alle uren op deze pagina komen uit site-content (enige bron), ook in de FAQ (P-07).
 const openUren = openingHours.compact
@@ -20,7 +20,7 @@ const bijgewerkt = new Date(`${openingHours.bijgewerkt}T12:00:00Z`).toLocaleDate
 
 export const metadata: Metadata = {
     title: { absolute: "Reserveren bij De Tafelaar | Tafel boeken in Amersfoort" },
-    description: "Reserveer online een tafel bij De Tafelaar in Amersfoort centrum: shared dining voor 2 tot 100 personen op de Kamp 8, do t/m zo. Of bel +31 6 341 279 32.",
+    description: "Reserveer online een tafel bij De Tafelaar in Amersfoort centrum: shared dining op de Kamp 8, do t/m zo, ook voor groepen vanaf 7. Of bel +31 6 341 279 32.",
     alternates: {
         canonical: "/reserveren",
     },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         ...sharedOpenGraph,
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
         title: "Reserveren bij De Tafelaar | Tafel Boeken Amersfoort Centrum",
-        description: "Reserveer online een tafel bij De Tafelaar: shared dining voor 2-100 personen op de Kamp in Amersfoort. Open do t/m zo.",
+        description: "Reserveer online een tafel bij De Tafelaar: shared dining op de Kamp in Amersfoort, ook voor groepen vanaf 7. Open do t/m zo.",
     },
     keywords: [
         "reserveren de tafelaar",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 const reserverenFaqs = [
     {
         question: "Hoe kan ik reserveren bij De Tafelaar?",
-        answer: "Reserveer via de online module op deze pagina, of bel +31 6 341 279 32. Voor groepen vanaf 7 personen raden we aan telefonisch contact op te nemen.",
+        answer: `Reserveer via de online module op deze pagina, of bel +31 6 341 279 32. ${groepen.regelVanaf7}`,
     },
     {
         question: "Kan ik ook zonder reservering langskomen?",

@@ -33,7 +33,7 @@ export default function ReserverenPage() {
         {/* De eerste 200 tekens na de H1 zijn wat ChatGPT als snippet toont: feiten, geen widget-uitleg (P-07). */}
         <p className="mt-3 text-muted-foreground text-base sm:text-lg">
           Reserveer online een tafel voor shared dining op de Kamp 8 in Amersfoort: {openUren}.
-          Groep vanaf 7 personen of liever op maandag t/m woensdag?{" "}
+          Ook groepen vanaf 7 reserveren hier online. De hele zaak afhuren of op maandag t/m woensdag?{" "}
           <Link href="/verhuur-en-groepen#offerte" className="text-foreground underline underline-offset-4">
             Vraag een offerte aan
           </Link>

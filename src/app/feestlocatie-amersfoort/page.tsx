@@ -8,7 +8,7 @@ import { PartyPopper, UtensilsCrossed, Clock } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { Kruimelpad } from "@/components/kruimelpad";
 import Image from "next/image";
-import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, groepen, euro } from "@/content/site-content";
 
 // "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
 const openUren = openingHours.compact
@@ -22,7 +22,7 @@ export const revalidate = 3600; // Google rating/review count refresh hourly (sy
 export const metadata: Metadata = {
     title: { absolute: "Feestlocatie Amersfoort | Tot 100 gasten | De Tafelaar" },
     description:
-        "Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. 50-60 zittend, tot 100 staand, ma t/m wo op aanvraag.",
+        `Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. ${groepen.zittend} zittend, tot ${groepen.staand} staand, ma t/m wo op aanvraag.`,
     alternates: {
         canonical: "/feestlocatie-amersfoort",
     },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
         title: "Feestlocatie Amersfoort | Tot 100 gasten | De Tafelaar",
         description:
-            "Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. 50-60 zittend, tot 100 staand, ma t/m wo op aanvraag.",
+            `Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. ${groepen.zittend} zittend, tot ${groepen.staand} staand, ma t/m wo op aanvraag.`,
     },
     keywords: [
         "feestlocatie amersfoort",
@@ -46,11 +46,15 @@ export const metadata: Metadata = {
 const faqs = [
     {
         question: "Hoeveel personen passen er in De Tafelaar?",
-        answer: "Tot ~100 personen staand, 50-60 zittend. Flexibele opstelling afhankelijk van je wensen.",
+        answer: `Tot ${groepen.staand} personen staand, ${groepen.zittend} zittend, en ${groepen.terrasZittend} zittend op het terras. Flexibele opstelling afhankelijk van je wensen.`,
+    },
+    {
+        question: "Tot hoe laat kunnen we feesten?",
+        answer: `Zo laat als jullie zelf willen, tot uiterlijk ${groepen.eindtijdUiterlijk}. Dat spreken we vooraf met je af.`,
     },
     {
         question: "Wat kost het om De Tafelaar te huren?",
-        answer: "Afhankelijk van grootte, tijdstip en invulling. Neem contact op voor een offerte op maat. Chef's Choice arrangement vanaf EUR 48 p.p.",
+        answer: `De hele zaak afhuren kost ${groepen.zaalhuur}; op vrijdag en zaterdag op aanvraag. Eten en drinken komen erbij. Eten: Chef's Choice vanaf 7 personen voor €48 p.p. Drank: een borrelarrangement vanaf ${euro(groepen.drankarrangementen[0].prijs)} p.p. per uur. Vraag een offerte op maat aan.`,
     },
     {
         question: "Kan ik De Tafelaar ook overdag huren?",
@@ -97,7 +101,7 @@ export default async function FeestlocatieAmersfoortPage() {
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
                         Vier je verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp in
-                        Amersfoort: 50 tot 60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag,
+                        Amersfoort: {groepen.capaciteit}. Ma t/m wo op aanvraag,
                         Chef&apos;s Choice vanaf 7 personen voor €48 p.p. Shared dining, een eigen bar
                         en een flexibele opstelling.
                     </p>
@@ -114,7 +118,7 @@ export default async function FeestlocatieAmersfoortPage() {
                                 </div>
                             </CardHeader>
                             <CardContent className="text-sm text-muted-foreground">
-                                Tot ~100 gasten staand of 50-60 zittend. Wij passen de opstelling aan
+                                Tot {groepen.staand} gasten staand of {groepen.zittend} zittend. Wij passen de opstelling aan
                                 op jouw feest.
                             </CardContent>
                         </Card>
@@ -189,7 +193,7 @@ export default async function FeestlocatieAmersfoortPage() {
                             </p>
                             <p>
                                 De ruimte is flexibel in te delen. Voor een staande borrel ontvangen we
-                                tot circa 100 gasten, voor een zittend diner 50 tot 60 personen. We bieden
+                                tot {groepen.staand} gasten, voor een zittend diner {groepen.zittend} personen. We bieden
                                 persoonlijke begeleiding en stemmen alles af op jouw wensen.
                             </p>
                             <p>

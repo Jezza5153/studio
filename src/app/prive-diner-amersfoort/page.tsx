@@ -8,7 +8,7 @@ import { Lock, ChefHat, Wine } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { Kruimelpad } from "@/components/kruimelpad";
 import Image from "next/image";
-import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, groepen, euro } from "@/content/site-content";
 
 // "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
 const openUren = openingHours.compact
@@ -22,7 +22,7 @@ export const revalidate = 3600; // Google rating/review count refresh hourly (sy
 export const metadata: Metadata = {
     title: { absolute: "Privé diner Amersfoort | Besloten tafelen bij De Tafelaar" },
     description:
-        "Privé of besloten diner in Amersfoort: huur De Tafelaar af voor je groep. 50-60 gasten zittend, ma t/m wo op aanvraag, Chef's Choice €48 p.p.",
+        `Privé of besloten diner in Amersfoort: huur De Tafelaar af ${groepen.zaalhuur}. ${groepen.zittend} gasten zittend, ma t/m wo op aanvraag.`,
     alternates: {
         canonical: "/prive-diner-amersfoort",
     },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
         title: "Privé diner Amersfoort | Besloten tafelen bij De Tafelaar",
         description:
-            "Privé of besloten diner in Amersfoort: huur De Tafelaar af voor je groep. 50-60 gasten zittend, ma t/m wo op aanvraag.",
+            `Privé of besloten diner in Amersfoort: huur De Tafelaar af voor je groep. ${groepen.zittend} gasten zittend, ma t/m wo op aanvraag.`,
     },
     keywords: [
         "prive diner amersfoort",
@@ -50,7 +50,7 @@ const faqs = [
     },
     {
         question: "Hoeveel gasten voor een privé diner?",
-        answer: "Vanaf 7 personen werken we met Chef's Choice. Voor exclusieve afsluitingen is het restaurant geschikt tot ~100 personen.",
+        answer: `Vanaf 7 personen werken we met Chef's Choice. Huur je de hele zaak af, dan tafelen ${groepen.zittend} gasten zittend, of tot ${groepen.staand} bij een staand feest. Op maandag t/m woensdag geldt geen minimum aantal gasten. Jullie bepalen zelf hoe lang de avond duurt, tot uiterlijk ${groepen.eindtijdUiterlijk}.`,
     },
     {
         question: "Hoe werkt private dining met shared dining?",
@@ -96,8 +96,8 @@ export default async function PriveDinerAmersfoortPage() {
                         Privé diner in Amersfoort bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-                        Privé diner in Amersfoort: huur De Tafelaar af voor je groep. 50 tot 60
-                        gasten zittend, tot 100 staand. Ma t/m wo op aanvraag. Chef&apos;s Choice
+                        Privé diner in Amersfoort: huur De Tafelaar af voor je groep, vanaf{" "}
+                        {euro(groepen.afhurenVanaf)} zaalhuur per dagdeel. {groepen.capaciteit}. Ma t/m wo op aanvraag. Chef&apos;s Choice
                         vanaf 7 personen voor €48 p.p. Exclusief tafelen met shared dining, midden in
                         het centrum op de Kamp.
                     </p>

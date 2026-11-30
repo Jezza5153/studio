@@ -62,6 +62,50 @@ export const opAanvraag = {
   linkLabel: "Vraag een datum aan",
 };
 
+/** Bedrag als "€8,50" of "€395". */
+export function euro(bedrag: number): string {
+  return Number.isInteger(bedrag) ? `€${bedrag}` : `€${bedrag.toFixed(2).replace(".", ",")}`;
+}
+
+const ZITTEND = 62;
+const STAAND = 100;
+const EINDE = "01:00";
+const AFHUREN = 395;
+
+/**
+ * Groepen en de zaak afhuren: de cijfers van Jan (30-11-2026, VA-12 en VA-15). De groepspagina's,
+ * hun FAQ's en de Service JSON-LD lezen hieruit: verander een cijfer alleen hier.
+ * De huiskamer is de zaak zelf (geen aparte ruimte): 62 zittend, 100 staand.
+ * De €395 is zaalhuur: eten en drinken komen erbij (Jan 30-11, bevestigd door Jeremy).
+ */
+export const groepen = {
+  zittend: ZITTEND,
+  staand: STAAND,
+  terrasZittend: 36,
+  capaciteit: `${ZITTEND} gasten zittend, tot ${STAAND} staand`,
+  /** De hele zaak afhuren: zaalhuur vanaf dit bedrag per dagdeel, eten en drinken komen erbij. Vrijdag en zaterdag op aanvraag. */
+  afhurenVanaf: AFHUREN,
+  zaalhuur: `vanaf €${AFHUREN} zaalhuur per dagdeel`,
+  afhurenTekst: `vanaf €${AFHUREN} zaalhuur per dagdeel, eten en drinken komen erbij; vrijdag en zaterdag op aanvraag`,
+  /** Ma t/m wo: geen minimum aantal gasten (Jan: "Er is niet een vanaf"). */
+  maWoTekst: "op aanvraag, zonder minimum aantal gasten",
+  /** Borrel-drankarrangementen, prijs per persoon per uur. */
+  drankarrangementen: [
+    { naam: "Hollands assortiment", prijs: 8.5, inclusief: null },
+    { naam: "Luxe assortiment", prijs: 10.5, inclusief: "speciaalbier en alle wijnen per glas" },
+  ],
+  aanbetaling: "50% bij akkoord",
+  annuleren: "tot een maand van tevoren",
+  /** Jan: "zo laat ze zelf aangeven max 01:00". */
+  eindtijd: `zo laat als jullie willen, uiterlijk ${EINDE}`,
+  eindtijdUiterlijk: EINDE,
+  /** Jan: "binnen 1 dag". Staat ook bij het offerteformulier (GroepAanvraag). */
+  reactietijd: "binnen 1 dag",
+  /** Groepen vanaf 7 mogen online reserveren (Jan: "Mag online"). Eén regel voor de hele site. */
+  regelVanaf7:
+    "Ook met 7 personen of meer reserveer je gewoon online, eventueel met meerdere tafels. Vanaf 7 personen serveren we het Chef's Choice arrangement (€48 p.p.).",
+};
+
 export const openingHours = {
   title: "Openingstijden",
   schedule: [
@@ -166,8 +210,7 @@ export const reservationFaq = [
   },
   {
     question: "Kan ik voor een grote groep reserveren?",
-    answer:
-      "Absoluut. Voor groepen vanaf 7 personen vragen we u om telefonisch of per e-mail contact met ons op te nemen, zodat we de mogelijkheden kunnen bespreken.",
+    answer: `Absoluut. ${groepen.regelVanaf7} Wil je de hele zaak afhuren of komen op maandag t/m woensdag? Vraag dan een offerte aan.`,
   },
   {
     question: "Is het restaurant rolstoeltoegankelijk?",

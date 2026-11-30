@@ -43,8 +43,10 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 19 | VA-20 | Group capacity + Service in JSON-LD | DONE 2026-11-30 1bf578c | after VA-14a | Restaurant maximumAttendeeCapacity 100; Service "Groepen, besloten diners en buy-outs" on the hub with provider #restaurant, Mon-Wed hoursAvailable "op aanvraag", Chef's Choice offer; every fact visible in the hub's opening line |
 | 20 | VA-31 | Real per-page sitemap dates + IndexNow script | DONE 2026-11-30 23e0360 | none | LASTMOD map in sitemap.ts from git (page.tsx/layout.tsx per route; 2026-10-11 to 2026-11-30, all 45 entries dated); scripts/indexnow.mjs (--dry, --sitemap), dry run only, not sent; key file live (200). Jeremy: after deploy run `node scripts/indexnow.mjs <changed paths>`. Skill platformen.md still says "nothing pings yet": refresh at the next skill update |
 | 21 | VA-32 | BreadcrumbList on main pages | DONE 2026-11-30 1bbba16 | none | new Kruimelpad component: visible trail + matching BreadcrumbList (as on /vacatures) on /menu, /openingstijden, /contact, /verhuur-en-groepen and its 3 children (Home > Groepen en verhuur > page); trail sits before the H1, so the snippet is unchanged. Noted for P-03: /feestlocatie still opens with "Op zoek naar...?" |
-| 22 | VA-15 | One rule for groups of 7+ | WAIT-JAN | Jan Q7 | |
-| 23 | VA-12 | Buy-out + capacity block with prices | WAIT-JAN | Jan Q1-Q6 | |
+| 22 | VA-15 | One rule for groups of 7+ | DONE 2026-11-30 | Jan Q7 | Jan: "Mag online". `groepen.regelVanaf7` in site-content (online, also several tables; Chef's Choice from 7) now used by the reservationFaq, /contact (GROEP_ANTWOORD keeps the practical tip) and the /reserveren FAQ; /reserveren meta no longer says "2 tot 100 personen", opening line says groups of 7+ book online, buy-out and ma-wo go to the offerte |
+| 23 | VA-12 | Buy-out + capacity block with prices | DONE 2026-11-30 | Jan Q1-Q5 | `groepen` object in site-content (62 zittend, 100 staand, terras 36, afhuren vanaf EUR 395 per dagdeel with vr/za op aanvraag, ma-wo no minimum, borrelarrangement Hollands EUR 8,50 / luxe EUR 10,50 p.p. per uur, 50% aanbetaling, annuleren tot een maand). Hub: facts table, opening line, cost FAQ, Service offers; 50-60 replaced by 62 on feestlocatie/bedrijfsdiner/prive-diner (meta, FAQ, body), prices in their cost FAQs, drinks on /bedrijfsdiner#kerstborrel and /borrel-amersfoort. Rest in VA-12b |
+| 23b | VA-12b | End time, reply promise, huiskamer, what EUR 395 covers | DONE 2026-11-30 | Jan Q1b, Q3b, Q5b, Q6 | `groepen.eindtijd` (zo laat als jullie willen, uiterlijk 01:00) in the hub table + FAQs on /feestlocatie and /prive-diner; `groepen.reactietijd` (binnen 1 dag) in the hub table and in GroepAanvraag on all 4 group pages; huiskamer = the whole restaurant (no extra row); `groepen.zaalhuur` (vanaf EUR 395 zaalhuur per dagdeel, eten en drinken komen erbij) in the hub table, opening line, cost FAQs, Service offer, /prive-diner and /bedrijfsdiner. Metas keep "vanaf EUR 395 per dagdeel" (length) |
+| 23c | VA-33 | Vacatures: "standaard vrije dagen" (Jan Q8) | DONE 2026-11-30 | Jan Q8 | 4 voordelen bullets, the "Standaard vrije dagen" card, the FAQ "Op welke dagen werk je", /vacatures and /vacatures/[slug] intro, home vacature teaser: no more "zaak dicht/gesloten" on ma-wo; "op aanvraag, voor groepen" instead |
 | 24 | VA-21b | Parking advice + menu season date | WAIT-JEREMY | Jeremy Q-A, Q-B | |
 | 25 | VA-19b | Publish the kerstmenu | WAIT-JEREMY | Jeremy Q-C | |
 | 26 | VA-30 | Merge weak landing pages (301) + footer to ~6 links | WAIT-DATE | Dec core update done + Jeremy Q-D | |
@@ -257,6 +259,24 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 
 ### Antwoorden van Jan
 <!-- Paste Jan's answers here (date + answer per number). The loop turns the WAIT-JAN rows to TODO. -->
+30 Nov 2026 (via Jeremy, WhatsApp, verbatim):
+1. "Afhuur is vanaf 395 per dagdeel. Vrijdag en zaterdag zijn op aanvraag."
+2. "Er is niet een vanaf." (no minimum group size on ma t/m wo)
+3. "Zittend 62 en staand maximaal 100. Terras is 36 zittend" (huiskamer apart: not answered)
+4. "Borrel arrangement is 8,50 pp per uur hollands assortiment. Luxe assortiment is 10,50 pp per uur
+   en is incl speciaalbier en alle wijnen op glas."
+5. "Aanbetaling is 50% bij akkoord. Annuleren kan tot 1 maand van tevoren." (end time: not answered)
+6. Not answered (reply time, who answers).
+7. "Mag online" (groups of 7+ may book online, also several tables).
+8. "Maak daar standaard vrije dagen van" (vacatures: "standaard vrije dagen" instead of "vaste").
+
+Follow-up sent 30 Nov; answers 30 Nov (via Jeremy, verbatim):
+- 1b (EUR 395 room hire on top of food and drinks, or a minimum spend?): "ja"; Jeremy confirmed
+  30 Nov: room hire, food and drinks on top.
+- 5b end time: "zo laat ze zelf aangeven max 01;00" (as late as the group wants, 01:00 at the latest).
+- 6 reply time: "binnen 1 dag" (who answers: not said).
+- 3b huiskamer: "huiskamer is de zaak zelf zoals al aangeven 62man zittend en 100 staand" (no
+  separate room: the huiskamer is the restaurant).
 
 ### Antwoorden van Jeremy
 <!-- Same for Q-A to Q-D. -->
@@ -268,7 +288,7 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 - [ ] VA-03 openingstijden.nl (hours), Eventplanner (capacity 4-140, add link), Facebook and Instagram bio
 - [ ] VA-04 Search Console: "Search generative AI" = Include; compare 25 Nov-1 Dec vs 3-9 Nov
 - [ ] VA-05 Tripadvisor: hours, private-dining and group features, group photos
-- [ ] VA-06 Borrellocaties.nl: borrel price p.p. (after Jan Q4)
+- [ ] VA-06 Borrellocaties.nl: borrel price p.p. (Jan Q4 answered: borrelarrangement Hollands EUR 8,50, luxe EUR 10,50 p.p. per uur)
 - [ ] VA-07 Bing Places, Apple Business (private-dining showcase), Yelp: same data
 - [ ] VA-40 Outing organisers (Amersfoort Excursies, Dinerspel.nl, Uitjesbureau Amersfoort): Mon-Wed buy-outs
 - [ ] VA-41 Locaties.nl trial Jan-Jun (EUR 87/month)
@@ -284,12 +304,12 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 | / | 84 | 94 (30 Nov, after VA-10 + P-08) | title 64 chars: decide after the December core update |
 | /menu | 86 | 94 (30 Nov, after VA-21a/32 + P-09) | Jeremy Q-B (menu season/date label) |
 | /openingstijden | 72 | 96 (30 Nov, after VA-14b + P-05) | none (keep openingHours.bijgewerkt current) |
-| /reserveren | 70 | 91 (30 Nov, after P-07) | Jan Q7 (online group size rule) |
-| /contact | 66 | 91 (30 Nov, after VA-14c/32 + P-06) | Jan Q7 (group rule in FAQ), Q-A parking, Q-E email |
-| /verhuur-en-groepen | 52 | 88 (30 Nov, after VA-11b/13/14a/20/32 + P-01) | Jan Q1-Q6 (hire terms, prices, reply time: +6); real group-organiser quotes (+5) |
-| /feestlocatie-amersfoort | 50 | 84 (30 Nov, after VA-11b/32 + P-03) | Jan Q1-Q6, Q-A parking, group quotes |
-| /bedrijfsdiner-amersfoort | 46 | 88 (30 Nov, after VA-11b/13/14d/32 + P-02) | Jan Q1-Q6 (reply promise, prices), Q-A parking, group quotes |
-| /prive-diner-amersfoort | 44 | 83 (30 Nov, after VA-11b/14e/32 + P-04) | Jan Q1-Q6 (own hire terms), Q-A parking, own photo, group quotes |
+| /reserveren | 70 | 94 (30 Nov, after VA-15) | none from Jan; live widget max party size unchecked |
+| /contact | 66 | 92 (30 Nov, after VA-15) | Q-A parking, Q-E email |
+| /verhuur-en-groepen | 52 | 95 (30 Nov, after VA-12/12b) | real group-organiser quotes would add more |
+| /feestlocatie-amersfoort | 50 | 89 (30 Nov, after VA-12/12b) | Q-A parking, group quotes |
+| /bedrijfsdiner-amersfoort | 46 | 91 (30 Nov, after VA-12/12b) | Q-A parking, group quotes |
+| /prive-diner-amersfoort | 44 | 88 (30 Nov, after VA-12/12b) | Q-A parking, own photo, group quotes |
 
 ## Landing-page verdicts (for VA-30)
 
