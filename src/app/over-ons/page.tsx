@@ -434,7 +434,6 @@ export default function OverOnsPage() {
         <section className="text-center">
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/over-onze-makers"><Button variant="outline" className="">Onze makers</Button></Link>
-            <Link href="/filosofie"><Button variant="outline" className="">Onze filosofie</Button></Link>
             <Link href="/duurzaam-restaurant-amersfoort"><Button variant="outline" className="">Duurzaam eten</Button></Link>
             <Link href="/impressie"><Button variant="outline" className="">Impressie</Button></Link>
           </div>

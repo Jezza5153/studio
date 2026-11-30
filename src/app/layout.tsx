@@ -42,9 +42,8 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: siteName,
-  alternates: {
-    canonical: siteUrl,
-  },
+  // Geen canonical hier: elke pagina zet haar eigen (/ in page.tsx). Een canonical in de root
+  // layout gaf elke pagina zonder eigen canonical (404, /admin) een canonical naar de homepage.
   openGraph: {
     ...sharedOpenGraph,
     title: siteTitle,

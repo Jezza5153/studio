@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Was een pagina die in de browser doorstuurde (200 + meta refresh, canonical naar home).
+        // Nu een echte permanente redirect (308), zodat zoekmachines /over-ons als het adres zien.
+        source: "/filosofie",
+        destination: "/over-ons",
+        permanent: true,
+      },
+      {
         source: "/vacatures/assistent-leidinggevende",
         destination: "/vacatures/eerste-medewerker-restaurant",
         permanent: true,
