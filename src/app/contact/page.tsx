@@ -84,8 +84,19 @@ export default function ReserverenPage() {
         <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
           Contact De Tafelaar Amersfoort
         </h1>
+        {/* De eerste 200 tekens na de H1 zijn wat ChatGPT als snippet toont: adres en telefoon voorop.
+            Het e-mailadres blijft bewust uit de ruwe HTML (ObfuscatedEmail, tegen spam). */}
         <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-          {formulierAan ? "Reserveer online, bel of stuur ons een bericht." : "Reserveer online, bel of mail."} We zitten op de Kamp 8, op 5 minuten lopen van Theater de Flint.
+          {addressLines.join(", ")}
+          {hasDialablePhone && (
+            <>
+              {" · "}
+              <a href={`tel:${dialPhone}`} className="text-foreground underline underline-offset-4">
+                {rawPhone}
+              </a>
+            </>
+          )}
+          . {formulierAan ? "Reserveer online, bel of stuur ons een bericht." : "Reserveer online, bel of mail."} We zitten op 5 minuten lopen van Theater de Flint.
         </p>
       </div>
 

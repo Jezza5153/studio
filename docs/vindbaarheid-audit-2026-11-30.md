@@ -24,8 +24,8 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 0 | VA-00 | Baseline: commit hours change, skill, this file | DONE 2026-11-30 | none | 3 commits: hours, skill + loop command, this list |
 | 1 | VA-10 | Remove copied Google rating from JSON-LD | DONE 2026-11-30 11d2757 | none | aggregateRating and the settings read gone from the root layout; visible "4.8 op Google" stays; dev JSON-LD clean |
 | 2 | VA-14a | /verhuur-en-groepen: facts in the first 200 chars | DONE 2026-11-30 22dd702 | none | snippet now: 50-60 zittend, 100 staand, ma t/m wo op aanvraag (anchor to the CTA), Chef's Choice EUR 48 |
-| 3 | VA-14b | /openingstijden: hours in the first 200 chars | DONE 2026-11-30 | none | sentence under the H1 built from openingHours.compact: do, vr-za, zo hours + ma t/m wo op aanvraag |
-| 4 | VA-14c | /contact: address, postcode, phone, email up top | TODO | none | |
+| 3 | VA-14b | /openingstijden: hours in the first 200 chars | DONE 2026-11-30 072a8a1 | none | sentence under the H1 built from openingHours.compact: do, vr-za, zo hours + ma t/m wo op aanvraag |
+| 4 | VA-14c | /contact: address, postcode, phone, email up top | DONE 2026-11-30 | none | address with postcode + phone (tel link) under the H1, from contactDetails; email stays out of raw HTML on purpose (ObfuscatedEmail, anti-spam): see Q-E |
 | 5 | VA-14d | /bedrijfsdiner: facts in the first 200 chars | TODO | none | |
 | 6 | VA-14e | /prive-diner: facts in the first 200 chars | TODO | none | |
 | 7 | VA-13 | Kerstborrel / personeelsfeest / nieuwjaarsborrel sections | TODO | before 15 Dec 2026 | |
@@ -39,7 +39,7 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 15 | VA-22a | Compress public/pics/homepage.png | TODO | none | |
 | 16 | VA-22b | Logo not preloaded; twitter card per page; servesCuisine | TODO | none | |
 | 17 | VA-22c | Root not-found.tsx with navigation | TODO | none | |
-| 18 | VA-22d | Email in Restaurant JSON-LD | TODO | none | |
+| 18 | VA-22d | Email in Restaurant JSON-LD | WAIT-JEREMY | Jeremy Q-E | the site keeps the email out of static HTML against spam; JSON-LD would publish it |
 | 19 | VA-20 | Group capacity + Service in JSON-LD | TODO | after VA-14a | |
 | 20 | VA-31 | Real per-page sitemap dates + IndexNow script | TODO | none | |
 | 21 | VA-32 | BreadcrumbList on main pages | TODO | none | |
@@ -246,6 +246,9 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 - Q-B When was the menu last updated (season label for /menu)?
 - Q-C The kerstmenu text.
 - Q-D Search Console clicks per landing page, last 3 months (for VA-30).
+- Q-E The site hides the email from static HTML on purpose (anti-spam). Publish
+  reserveren@tafelaaramersfoort.nl in JSON-LD and as plain text anyway (helps AI answers and
+  listings match), or keep it hidden? (VA-22d)
 
 ### Antwoorden van Jan
 <!-- Paste Jan's answers here (date + answer per number). The loop turns the WAIT-JAN rows to TODO. -->
