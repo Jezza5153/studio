@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
   },
+  // Geen title/description hier: anders droeg elke subpagina de homepage-tekst in twitter:title.
+  // Zonder die velden valt X terug op de og:title en og:description van de pagina zelf (VA-22b).
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
     images: ["/pics/terras-kamp.jpg"],
   },
   robots: { index: true, follow: true },
@@ -80,14 +80,8 @@ function restaurantJsonLd() {
     ],
     description: siteDescription,
     slogan: "Shared dining met lokale makers op de Kamp",
-    servesCuisine: [
-      "Shared Dining",
-      "Bourgondisch",
-      "Nederlands",
-      "Europees",
-      "Seizoensgebonden",
-      "Vegetarisch",
-    ],
+    // Alleen keukens; "shared dining" en "seizoensgebonden" zijn geen keuken en staan in description/slogan.
+    servesCuisine: ["Bourgondisch", "Nederlands", "Europees", "Vegetarisch"],
     priceRange: "€€",
     acceptsReservations: true,
     hasMenu: `${siteUrl}/menu`,
