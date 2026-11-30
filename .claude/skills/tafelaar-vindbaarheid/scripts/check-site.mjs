@@ -18,7 +18,7 @@ const jsonIdx = args.indexOf("--json");
 const jsonOut = jsonIdx >= 0 ? args[jsonIdx + 1] : null;
 const pathsIdx = args.indexOf("--paths");
 const onlyPaths = pathsIdx >= 0 ? args[pathsIdx + 1].split(",").map((p) => p.trim()).filter(Boolean) : null;
-const base = (args.find((a, i) => /^https?:\/\//.test(a) && i !== jsonIdx + 1) || "https://www.tafelaaramersfoort.nl").replace(/\/$/, "");
+const base = (args.find((a, i) => /^https?:\/\//.test(a) && (jsonIdx < 0 || i !== jsonIdx + 1)) || "https://www.tafelaaramersfoort.nl").replace(/\/$/, "");
 const UA = "Mozilla/5.0 (compatible; TafelaarVindbaarheidCheck/1.0)";
 
 // Canonieke NAP. Als dit verandert: ook layout.tsx (JSON-LD), Google Bedrijfsprofiel, Apple, Bing.
@@ -105,7 +105,14 @@ function analyse(url, html) {
   else if (desc.length > 165) issues.push(`description ${desc.length} tekens`);
   if (h1s.length !== 1) issues.push(`${h1s.length} H1's`);
   if (noindex) issues.push("NOINDEX");
-  if (canonical && !canonical.startsWith(base) && !canonical.startsWith("/")) issues.push(`canonical naar ${canonical}`);
+  if (canonical) {
+    // Host mag de live site zijn (ook vanaf localhost); het pad moet bij deze pagina horen.
+    const c = new URL(canonical, base);
+    const okHost = c.origin === new URL(base).origin || c.origin === "https://www.tafelaaramersfoort.nl";
+    const norm = (p) => p.replace(/\/$/, "") || "/";
+    if (!okHost) issues.push(`canonical naar andere host: ${canonical}`);
+    else if (norm(c.pathname) !== norm(new URL(url).pathname)) issues.push(`canonical naar ander pad: ${c.pathname}`);
+  } else issues.push("geen canonical");
   if (/"aggregateRating"/.test(html)) issues.push("aggregateRating in JSON-LD (gekopieerde Google-score: mag niet)");
   if (html.length > 4_000_000) issues.push("HTML > 4 MB: ChatGPT weigert de pagina");
   else if (html.length > 1_000_000) issues.push(`HTML ${(html.length / 1e6).toFixed(1)} MB`);
