@@ -42,13 +42,13 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 18 | VA-22d | Email in Restaurant JSON-LD | WAIT-JEREMY | Jeremy Q-E | the site keeps the email out of static HTML against spam; JSON-LD would publish it |
 | 19 | VA-20 | Group capacity + Service in JSON-LD | DONE 2026-11-30 1bf578c | after VA-14a | Restaurant maximumAttendeeCapacity 100; Service "Groepen, besloten diners en buy-outs" on the hub with provider #restaurant, Mon-Wed hoursAvailable "op aanvraag", Chef's Choice offer; every fact visible in the hub's opening line |
 | 20 | VA-31 | Real per-page sitemap dates + IndexNow script | DONE 2026-11-30 23e0360 | none | LASTMOD map in sitemap.ts from git (page.tsx/layout.tsx per route; 2026-10-11 to 2026-11-30, all 45 entries dated); scripts/indexnow.mjs (--dry, --sitemap), dry run only, not sent; key file live (200). Jeremy: after deploy run `node scripts/indexnow.mjs <changed paths>`. Skill platformen.md still says "nothing pings yet": refresh at the next skill update |
-| 21 | VA-32 | BreadcrumbList on main pages | DONE 2026-11-30 | none | new Kruimelpad component: visible trail + matching BreadcrumbList (as on /vacatures) on /menu, /openingstijden, /contact, /verhuur-en-groepen and its 3 children (Home > Groepen en verhuur > page); trail sits before the H1, so the snippet is unchanged. Noted for P-03: /feestlocatie still opens with "Op zoek naar...?" |
+| 21 | VA-32 | BreadcrumbList on main pages | DONE 2026-11-30 1bbba16 | none | new Kruimelpad component: visible trail + matching BreadcrumbList (as on /vacatures) on /menu, /openingstijden, /contact, /verhuur-en-groepen and its 3 children (Home > Groepen en verhuur > page); trail sits before the H1, so the snippet is unchanged. Noted for P-03: /feestlocatie still opens with "Op zoek naar...?" |
 | 22 | VA-15 | One rule for groups of 7+ | WAIT-JAN | Jan Q7 | |
 | 23 | VA-12 | Buy-out + capacity block with prices | WAIT-JAN | Jan Q1-Q6 | |
 | 24 | VA-21b | Parking advice + menu season date | WAIT-JEREMY | Jeremy Q-A, Q-B | |
 | 25 | VA-19b | Publish the kerstmenu | WAIT-JEREMY | Jeremy Q-C | |
 | 26 | VA-30 | Merge weak landing pages (301) + footer to ~6 links | WAIT-DATE | Dec core update done + Jeremy Q-D | |
-| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | |
+| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes. Next: P-02 /bedrijfsdiner |
 
 ## Item cards
 
@@ -286,7 +286,7 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 | /openingstijden | 72 | | |
 | /reserveren | 70 | | |
 | /contact | 66 | | |
-| /verhuur-en-groepen | 52 | | Jan Q1-Q6 |
+| /verhuur-en-groepen | 52 | 88 (30 Nov, after VA-11b/13/14a/20/32 + P-01) | Jan Q1-Q6 (hire terms, prices, reply time: +6); real group-organiser quotes (+5) |
 | /feestlocatie-amersfoort | 50 | | |
 | /bedrijfsdiner-amersfoort | 46 | | |
 | /prive-diner-amersfoort | 44 | | |

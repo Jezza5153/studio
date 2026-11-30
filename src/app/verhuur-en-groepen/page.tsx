@@ -8,24 +8,26 @@ import { Kruimelpad } from "@/components/kruimelpad";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: { absolute: "Feestlocatie & Groepen Amersfoort | De Tafelaar" },
+  // De hub claimt "afhuren / groepen"; "feestlocatie" is van /feestlocatie-amersfoort (P-01).
+  title: { absolute: "Restaurant afhuren & groepen Amersfoort | De Tafelaar" },
   description:
-    "Feest, bedrijfsdiner of groepsuitje in Amersfoort? De Tafelaar: verhuur tot 100 personen vlakbij de Flint. Chef's Choice vanaf 7 pers.",
+    "Huur De Tafelaar af op de Kamp in Amersfoort: 50-60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag, Chef's Choice €48 p.p. Vraag een offerte aan.",
   alternates: {
     canonical: "/verhuur-en-groepen",
   },
   openGraph: {
     ...sharedOpenGraph,
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
-    title: "Feestlocatie & Bedrijfsdiner Amersfoort | De Tafelaar",
-    description: "Unieke locatie voor feesten, borrels en zakelijke diners tot 100 personen. Op loopafstand van de Flint.",
+    title: "Restaurant afhuren & groepen Amersfoort | De Tafelaar",
+    description:
+      "Huur De Tafelaar af op de Kamp in Amersfoort: 50-60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag, Chef's Choice €48 p.p.",
   },
   keywords: [
-    "feestlocatie amersfoort",
-    "privé diner amersfoort",
-    "bedrijfsdiner amersfoort",
-    "groepsarrangement restaurant",
-    "locatie huren amersfoort centrum",
+    "restaurant afhuren amersfoort",
+    "groepsdiner amersfoort",
+    "restaurant voor groepen amersfoort",
+    "besloten diner amersfoort",
+    "restaurant amersfoort maandag open",
     "zakelijk diner flint",
   ],
 };
@@ -256,14 +258,49 @@ export default function VerhuurEnGroepenPage() {
           </Card>
         </section>
 
+        {/* In het kort: alleen feiten die de site al noemt. Afhuurprijzen en reactietijd komen
+            erbij zodra Jan ze geeft (VA-12). */}
+        <section className="mb-12" aria-labelledby="in-het-kort">
+          <h2 id="in-het-kort" className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-4">
+            Groepen bij De Tafelaar in het kort
+          </h2>
+          <Card className="border-2 border-foreground overflow-hidden">
+            <table className="w-full text-sm sm:text-base">
+              <tbody>
+                {[
+                  ["Zittend diner", "50 tot 60 gasten"],
+                  ["Staande borrel of feest", "tot 100 gasten"],
+                  ["Maandag t/m woensdag", "op aanvraag: dan openen we de zaak speciaal voor jullie"],
+                  ["Donderdag t/m zondag", "binnen onze openingstijden, in overleg"],
+                  ["Chef's Choice (vanaf 7 personen)", "€48 p.p."],
+                  ["Wijnarrangement", "€28 p.p."],
+                  ["Borrel (Lekker Borrelen)", "€12,50 p.p."],
+                  ["Dieetwensen en allergieën", "vooraf doorgeven, de keuken past het menu aan"],
+                ].map(([label, waarde]) => (
+                  <tr key={label} className="border-b border-dashed border-border last:border-b-0">
+                    <th scope="row" className="px-4 py-2.5 text-left font-semibold align-top sm:px-6">{label}</th>
+                    <td className="px-4 py-2.5 text-muted-foreground sm:px-6">{waarde}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </section>
+
         {/* Gallery */}
         <section className="mb-12">
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {[
-              "/pics/huiskamer-vol.jpg",
-              "/pics/zaal-gasten.jpg",
-              "/pics/gevel-avond.jpg",
-            ].map((src, i) => (
+              {
+                src: "/pics/huiskamer-vol.jpg",
+                alt: "Volle huiskamer van De Tafelaar: gasten delen gerechten aan houten tafels, met de open keuken op de achtergrond",
+              },
+              {
+                src: "/pics/zaal-gasten.jpg",
+                alt: "Gasten aan lange tafels in de zaal van De Tafelaar, met wandlampen en planten",
+              },
+              { src: "/pics/gevel-avond.jpg", alt: "De gevel van De Tafelaar op de Kamp 8 in Amersfoort bij avond" },
+            ].map(({ src, alt }, i) => (
               <div
                 key={src}
                 className={`overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""
@@ -271,7 +308,7 @@ export default function VerhuurEnGroepenPage() {
               >
                 <Image
                   src={src}
-                  alt="Sfeerimpressie De Tafelaar"
+                  alt={alt}
                   width={i === 0 ? 1200 : 600}
                   height={i === 0 ? 900 : 600}
                   className="w-full h-full object-cover"
