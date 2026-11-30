@@ -35,8 +35,8 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 11 | VA-17 | /filosofie as 308; root canonical out of layout | DONE 2026-11-30 0ca088c | none | redirect in next.config.ts (dev: 308 -> /over-ons), page deleted, "Onze filosofie" self-link on /over-ons removed; root canonical gone (404 page now has none); 7 sampled pages keep their own canonical |
 | 12 | VA-18 | Expired event articles: "geweest" banner, out of sitemap | DONE 2026-11-30 d0e922d | none | eventVoorbij() in event-jsonld.ts (strict parse, else last day on the labelled Datum line); Eten met Peter, Moederdag high tea, Paasbrunch: banner + links to /agenda and /verhuur-en-groepen, no Event markup, out of the sitemap (48 -> 45). "Algemeen" articles (Pasen uit eten) have no event date and stay. Not done: pinning kerst on /agenda (not in this card) |
 | 13 | VA-19 | Kerstdiner URL stays live after 25 Dec (no 307) | DONE 2026-11-30 21638c5 | before 24 Dec 2026 | middleware.ts (307 to /agenda) removed; after 25 Dec the page shows NaKerst (200, no prices, no Event/FAQ markup, links to agenda, nieuwjaarsborrel, reserveren) with its own title; sitemap keeps the URL all year (lastmod = switch date). Checked both states on dev (end date moved locally, then restored) |
-| 14 | VA-21a | Typos and price range ("ë", EUR 3,50-15) | DONE 2026-11-30 | none | "Ingrediënten"/"tweeën" on /uit-eten; dish range EUR 3,50-15,50 (menu.ts max 15.50) now also on /openingstijden, /buurtgids (2x), /impressie |
-| 15 | VA-22a | Compress public/pics/homepage.png | TODO | none | |
+| 14 | VA-21a | Typos and price range ("ë", EUR 3,50-15) | DONE 2026-11-30 490bcdb | none | "Ingrediënten"/"tweeën" on /uit-eten; dish range EUR 3,50-15,50 (menu.ts max 15.50) now also on /openingstijden, /buurtgids (2x), /impressie |
+| 15 | VA-22a | Compress public/pics/homepage.png | WAIT-JEREMY | Jeremy Q-F | not compressed: the file is a screenshot of a Google image result (Lens icon bottom-left, black bar, a "Kaldi" coffee banner at the Kamperbinnenpoort), so most likely someone else's photo. Replace, don't compress |
 | 16 | VA-22b | Logo not preloaded; twitter card per page; servesCuisine | TODO | none | |
 | 17 | VA-22c | Root not-found.tsx with navigation | TODO | none | |
 | 18 | VA-22d | Email in Restaurant JSON-LD | WAIT-JEREMY | Jeremy Q-E | the site keeps the email out of static HTML against spam; JSON-LD would publish it |
@@ -249,6 +249,11 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 - Q-E The site hides the email from static HTML on purpose (anti-spam). Publish
   reserveren@tafelaaramersfoort.nl in JSON-LD and as plain text anyway (helps AI answers and
   listings match), or keep it hidden? (VA-22d)
+- Q-F `public/pics/homepage.png` (1.66 MB) is a screenshot of a Google image result: the Google
+  Lens icon is in the corner and it shows a "Kaldi" coffee banner at the Kamperbinnenpoort, so it
+  is most likely someone else's photo. It is the card image on /agenda and on 6 articles (feed items
+  in the database point at this path). Which own photo should replace it? The loop then writes that
+  photo, compressed, to the same path so the database links keep working. (VA-22a)
 
 ### Antwoorden van Jan
 <!-- Paste Jan's answers here (date + answer per number). The loop turns the WAIT-JAN rows to TODO. -->
