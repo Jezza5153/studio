@@ -55,7 +55,7 @@ export default function MenuPage() {
                                 </p>
                             )}
                             <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
-                                Menukaart De Tafelaar
+                                Menukaart van De Tafelaar in Amersfoort
                             </h1>
                             <p className="mt-2 max-w-prose text-base sm:text-lg text-muted-foreground leading-relaxed">
                                 Shared dining in Amersfoort centrum: bestel 2 à 3 gerechten per persoon en deel ze
