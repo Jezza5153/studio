@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, Users, Utensils } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
+import { Kruimelpad } from "@/components/kruimelpad";
 
 // Vanaf september gaat het om de nieuwjaarsborrel van volgend jaar (de pagina ververst elk uur).
 function nieuwjaarsJaar() {
@@ -79,6 +80,13 @@ export default async function BedrijfsdinerAmersfoortPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd() }} />
             <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-24">
                 {/* Hero */}
+                <Kruimelpad
+                    items={[
+                        { name: "Groepen en verhuur", path: "/verhuur-en-groepen" },
+                        { name: "Bedrijfsdiner", path: "/bedrijfsdiner-amersfoort" },
+                    ]}
+                    className="mb-6"
+                />
                 <header className="mb-12 border-[5px] border-foreground bg-white px-6 py-10 text-center sm:px-10 sm:py-12">
                     <p className="mb-4 inline-block bg-foreground px-3.5 py-[7px] text-[11px] font-bold uppercase tracking-[0.2em] text-background">
                         Zakelijk Dineren in Amersfoort

@@ -3,6 +3,7 @@
 // Server component for speed (no client JS needed)
 import type { Metadata } from "next";
 import { SITE_URL, sharedOpenGraph } from "@/lib/site-metadata";
+import { Kruimelpad } from "@/components/kruimelpad";
 
 export const dynamic = "force-static";
 
@@ -130,6 +131,7 @@ export default function VerhuurEnGroepenPage() {
 
       <div className="relative container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-24">
         {/* Header */}
+        <Kruimelpad items={[{ name: "Groepen en verhuur", path: "/verhuur-en-groepen" }]} className="mb-6" />
         <header className="text-center mb-10 sm:mb-12">
           <p className="mb-4 inline-block bg-foreground px-3.5 py-[7px] text-[11px] font-bold uppercase tracking-[0.2em] text-background">
             Verhuur &amp; Groepen

@@ -16,6 +16,7 @@ import {
     collectUsedTags,
     slugify,
 } from "./utils";
+import { Kruimelpad } from "@/components/kruimelpad";
 
 export default function MenuPage() {
     const categories: (MenuCategory & { id: string })[] = useMemo(
@@ -43,6 +44,7 @@ export default function MenuPage() {
     return (
         <div className="container mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16">
             {/* ===== HERO ===== */}
+            <Kruimelpad items={[{ name: "Menukaart", path: "/menu" }]} className="mb-4" />
             <header className="mb-8 sm:mb-10 md:mb-12">
                 <Card className="border-2 border-foreground bg-white p-6 sm:p-8">
                     <div className="flex items-start justify-between gap-4">

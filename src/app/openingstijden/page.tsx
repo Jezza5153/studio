@@ -9,6 +9,7 @@ import { ReserveerButton } from "@/components/reserveer-button";
 import { openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { KerstdinerMelding } from "@/components/kerstdiner-melding";
 import { kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
+import { Kruimelpad } from "@/components/kruimelpad";
 
 export const dynamic = "force-static";
 
@@ -97,6 +98,7 @@ export default function OpeningstijdenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqs) }} />
       <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-24">
         {/* Hero */}
+        <Kruimelpad items={[{ name: "Openingstijden", path: "/openingstijden" }]} className="mb-6" />
         <div className="text-center mb-12">
           <h1 className="font-headline text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
             Openingstijden De Tafelaar Amersfoort

@@ -37,6 +37,7 @@ import { ReserveerButton } from "@/components/reserveer-button";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { ContactForm } from "@/components/contact-form";
 import { contactFormulierAan } from "@/lib/contact-form";
+import { Kruimelpad } from "@/components/kruimelpad";
 
 // --- FAQ override for "grote groep" (module-level for JSON-LD) ---
 const GROEP_ANTWOORD =
@@ -80,6 +81,7 @@ export default function ReserverenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: contactFaqJsonLd() }} />
       <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-20">
       {/* Hero */}
+      <Kruimelpad items={[{ name: "Contact", path: "/contact" }]} className="mb-6" />
       <div className="text-center mb-12 md:mb-14">
         <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
           Contact De Tafelaar Amersfoort
