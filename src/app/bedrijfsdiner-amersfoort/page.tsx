@@ -8,6 +8,14 @@ import { Briefcase, Users, Utensils } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
 import { Kruimelpad } from "@/components/kruimelpad";
+import Image from "next/image";
+import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
+const openUren = openingHours.compact
+    .filter((item) => item.time !== OP_AANVRAAG)
+    .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+    .join(", ");
 
 // Vanaf september gaat het om de nieuwjaarsborrel van volgend jaar (de pagina ververst elk uur).
 function nieuwjaarsJaar() {
@@ -21,7 +29,7 @@ export const revalidate = 3600; // Google rating/review count refresh hourly (sy
 export const metadata: Metadata = {
     title: { absolute: "Bedrijfsdiner Amersfoort | Zakelijk Dineren bij De Tafelaar" },
     description:
-        "Bedrijfsdiner in Amersfoort? De Tafelaar: shared dining voor teams en relaties. Chef's Choice vanaf 7 personen, tot 100 gasten. Centraal op de Kamp.",
+        "Bedrijfsdiner, kerstborrel of personeelsfeest in Amersfoort: 50-60 gasten zittend, tot 100 staand. Chef's Choice €48 p.p., ma t/m wo op aanvraag.",
     alternates: {
         canonical: "/bedrijfsdiner-amersfoort",
     },
@@ -30,7 +38,7 @@ export const metadata: Metadata = {
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
         title: "Bedrijfsdiner Amersfoort | Zakelijk Dineren bij De Tafelaar",
         description:
-            "Shared dining voor teams en relaties. Chef's Choice vanaf 7 personen, tot 100 gasten bij De Tafelaar.",
+            "Bedrijfsdiner, kerstborrel of personeelsfeest bij De Tafelaar in Amersfoort: 50-60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag.",
     },
     keywords: [
         "bedrijfsdiner amersfoort",
@@ -92,7 +100,7 @@ export default async function BedrijfsdinerAmersfoortPage() {
                         Zakelijk Dineren in Amersfoort
                     </p>
                     <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
-                        Bedrijfsdiner bij De Tafelaar
+                        Bedrijfsdiner in Amersfoort bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
                         Bedrijfsdiner in Amersfoort voor teams en relaties: 50 tot 60 gasten
@@ -153,6 +161,21 @@ export default async function BedrijfsdinerAmersfoortPage() {
                     </div>
                 </section>
 
+                {/* Echte foto van de zaal (P-02); geen bewering dat het een bedrijfsdiner is */}
+                <figure className="max-w-3xl mx-auto mb-12 overflow-hidden border-2 border-foreground">
+                    <Image
+                        src="/pics/zaal-gasten.jpg"
+                        alt="Gasten aan lange tafels in de zaal van De Tafelaar, met wandlampen en planten"
+                        width={1024}
+                        height={438}
+                        sizes="(max-width: 768px) 100vw, 768px"
+                        className="w-full h-auto"
+                    />
+                    <figcaption className="bg-white px-4 py-2 text-sm text-muted-foreground">
+                        Lange tafels in de zaal van De Tafelaar op de Kamp.
+                    </figcaption>
+                </figure>
+
                 {/* Content */}
                 <section className="max-w-3xl mx-auto mb-12">
                     <Card className="border-2 border-foreground p-6 sm:p-8">
@@ -185,7 +208,8 @@ export default async function BedrijfsdinerAmersfoortPage() {
                                 circa 22 minuten lopen, of korter met bus, fiets of taxi.
                                 Parkeergarage Beestenmarkt ligt op 2 minuten loopafstand. Met een
                                 {g.ratingText} op Google en {g.countText} reviews is De Tafelaar een van de best
-                                beoordeelde restaurants in Amersfoort. We zijn open op donderdag en zondag vanaf 17:00 en op vrijdag en zaterdag vanaf 15:00.
+                                beoordeelde restaurants in Amersfoort. We zijn open op {openUren};
+                                maandag t/m woensdag op aanvraag.
                             </p>
                         </div>
                     </Card>
