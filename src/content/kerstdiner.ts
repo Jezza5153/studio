@@ -1,15 +1,18 @@
 // Kerstdiner 2026: alle feiten op een plek. De balk en het blok op de voorpagina, de pagina
 // /kerstdiner-amersfoort, de sitemap en de redirect in src/middleware.ts lezen hieruit.
 //
-// Na 25 december verdwijnt alles vanzelf: de voorpagina (ververst elk uur) laat de balk en
-// het blok weg en /kerstdiner-amersfoort stuurt tijdelijk (307) door naar /agenda, zodat
-// hetzelfde adres volgend jaar terug kan komen. Voor kerst 2027: datums, tijden en prijzen
-// hieronder aanpassen en ZICHTBAAR_TOT een jaar verder zetten.
+// Na 25 december verdwijnt de promotie vanzelf: de voorpagina (ververst elk uur) laat de balk
+// en het blok weg. /kerstdiner-amersfoort blijft het hele jaar bestaan (200) en toont dan een
+// korte "na kerst"-versie zonder prijzen, datums of Event-markup, zodat het adres zijn plek in
+// Google houdt voor volgend jaar (VA-19; eerst was het een 307 naar /agenda). Voor kerst 2027:
+// datums, tijden en prijzen hieronder aanpassen en ZICHTBAAR_TOT een jaar verder zetten.
 
 export const KERSTDINER_PAD = "/kerstdiner-amersfoort";
 
 /** Eerste moment waarop het kerstdiner niet meer getoond wordt (26 december 00:00, Amsterdamse tijd). */
 const ZICHTBAAR_TOT = "2026-12-26T00:00:00+01:00";
+/** Datum waarop de pagina naar de "na kerst"-versie gaat (lastmod in de sitemap). */
+export const KERSTDINER_EINDE = new Date(ZICHTBAAR_TOT);
 
 export function kerstdinerActief(now: Date = new Date()): boolean {
   return now.getTime() < Date.parse(ZICHTBAAR_TOT);

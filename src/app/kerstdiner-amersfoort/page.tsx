@@ -1,5 +1,5 @@
-// Kerstdiner 2026. Alle feiten staan in src/content/kerstdiner.ts; na 25 december stuurt
-// src/middleware.ts deze pagina tijdelijk door naar /agenda.
+// Kerstdiner 2026. Alle feiten staan in src/content/kerstdiner.ts. Na 25 december blijft deze
+// pagina bestaan met een korte "na kerst"-versie (NaKerst), zodat het adres zijn plek houdt.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ReserveerButton } from "@/components/reserveer-button";
 import { Kicker, SectionLabel } from "@/components/compositie";
 import { FaqList } from "@/components/faq-list";
-import { kerstdiner, KERSTDINER_PAD } from "@/content/kerstdiner";
+import { kerstdiner, kerstdinerActief, KERSTDINER_PAD } from "@/content/kerstdiner";
 import { contactDetails } from "@/content/site-content";
 
 export const dynamic = "force-static";
@@ -18,7 +18,23 @@ export const revalidate = 3600; // Event-markup van tafels die voorbij zijn valt
 const TITEL = `Kerstdiner Amersfoort ${kerstdiner.jaar} | Kerstavond & Eerste Kerstdag | De Tafelaar`;
 const OMSCHRIJVING = `Kerstdiner bij De Tafelaar op de Kamp in Amersfoort: kerstavond 24 en eerste kerstdag 25 december. Kerstmenu €${kerstdiner.prijs} p.p., wijnarrangement €${kerstdiner.wijnarrangement} p.p. ${kerstdiner.wijnarrangementTekst}.`;
 
-export const metadata: Metadata = {
+const NA_TITEL = `Kerstdiner Amersfoort | De Tafelaar op de Kamp`;
+const NA_OMSCHRIJVING = `Het kerstdiner van ${kerstdiner.jaar} bij De Tafelaar op de Kamp in Amersfoort is geweest. Zodra de datums en het menu voor kerst ${kerstdiner.jaar + 1} bekend zijn, staan ze op deze pagina.`;
+
+// Na kerst een korte titel en omschrijving zonder prijzen of datums van dit jaar.
+export async function generateMetadata(): Promise<Metadata> {
+  if (!kerstdinerActief()) {
+    return {
+      title: { absolute: NA_TITEL },
+      description: NA_OMSCHRIJVING,
+      alternates: { canonical: KERSTDINER_PAD },
+      openGraph: { ...sharedOpenGraph, url: KERSTDINER_PAD, title: NA_TITEL, description: NA_OMSCHRIJVING },
+    };
+  }
+  return metadata;
+}
+
+const metadata: Metadata = {
   title: { absolute: TITEL },
   description: OMSCHRIJVING,
   alternates: { canonical: KERSTDINER_PAD },
@@ -123,7 +139,43 @@ function eventsJsonLd(now: Date) {
 
 const KAART = "border-2 border-foreground bg-white shadow-[5px_5px_0_hsl(var(--foreground))]";
 
+/** Na 25 december: geen prijzen, geen datums die nog niet vaststaan, geen Event- of FAQ-markup. */
+function NaKerst() {
+  return (
+    <section className="container mx-auto px-4 py-16 sm:px-6 md:px-8" aria-labelledby="kerst-title">
+      <div className={`${KAART} mx-auto max-w-2xl p-6 sm:p-10`}>
+        <div>
+          <Kicker>Kerst {kerstdiner.jaar + 1}</Kicker>
+        </div>
+        <h1 id="kerst-title" className="my-5 font-headline text-4xl font-black tracking-tight sm:text-5xl">
+          Kerstdiner in Amersfoort
+        </h1>
+        <p className="text-lg text-muted-foreground">
+          Het kerstdiner van {kerstdiner.jaar} op kerstavond en eerste kerstdag is geweest. Zodra de datums
+          en het menu voor kerst {kerstdiner.jaar + 1} bekend zijn, lees je het hier.
+        </p>
+        <p className="mt-4 text-muted-foreground">
+          Tot die tijd vind je onze avonden op de agenda. Wil je met je groep een nieuwjaarsborrel of diner
+          plannen? Bekijk de mogelijkheden.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/agenda">
+            <Button>Naar de agenda</Button>
+          </Link>
+          <Link href="/bedrijfsdiner-amersfoort#kerstborrel">
+            <Button variant="outline">Nieuwjaarsborrel met je groep</Button>
+          </Link>
+          <Link href="/reserveren">
+            <Button variant="outline">Reserveer een tafel</Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function KerstdinerPage() {
+  if (!kerstdinerActief()) return <NaKerst />;
   const events = eventsJsonLd(new Date());
 
   return (
