@@ -82,6 +82,8 @@ export const openingHours = {
   ],
   footer:
     "Let op: openingstijden kunnen afwijken tijdens feestdagen en evenementen.",
+  /** Datum van de laatste wijziging van de uren hierboven (zichtbaar op /openingstijden). Bijwerken bij elke wijziging. */
+  bijgewerkt: "2026-11-30",
 };
 
 export const homeContent = {
