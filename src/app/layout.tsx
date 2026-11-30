@@ -94,6 +94,8 @@ function restaurantJsonLd() {
       "restaurant amersfoort, shared dining, lokaal, seizoensgebonden, vlakbij flint, borrel amersfoort, afhalen amersfoort",
     smokingAllowed: false,
     publicAccess: true,
+    // Ook zichtbaar op de groepspagina's ("tot 100 staand"); zittend 50 tot 60 (VA-20).
+    maximumAttendeeCapacity: 100,
 
     address: {
       "@type": "PostalAddress",

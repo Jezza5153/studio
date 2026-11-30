@@ -38,9 +38,9 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 14 | VA-21a | Typos and price range ("ë", EUR 3,50-15) | DONE 2026-11-30 490bcdb | none | "Ingrediënten"/"tweeën" on /uit-eten; dish range EUR 3,50-15,50 (menu.ts max 15.50) now also on /openingstijden, /buurtgids (2x), /impressie |
 | 15 | VA-22a | Compress public/pics/homepage.png | WAIT-JEREMY | Jeremy Q-F | not compressed: the file is a screenshot of a Google image result (Lens icon bottom-left, black bar, a "Kaldi" coffee banner at the Kamperbinnenpoort), so most likely someone else's photo. Replace, don't compress |
 | 16 | VA-22b | Logo not preloaded; twitter card per page; servesCuisine | DONE 2026-11-30 e6f9dc3 | none | header logo without priority/eager (React also preloads eager images): 0 logo preloads, hero keeps its preload, logo still loads; root twitter without title/description, so /, /menu, /verhuur-en-groepen each carry their own twitter:title; servesCuisine = Bourgondisch, Nederlands, Europees, Vegetarisch |
-| 17 | VA-22c | Root not-found.tsx with navigation | DONE 2026-11-30 | none | src/app/not-found.tsx: 404, one title, noindex only, no canonical, links to /, /menu, /reserveren, /verhuur-en-groepen, /contact; /updates/<unknown> metadata now also noindex (it inherited "index, follow") |
+| 17 | VA-22c | Root not-found.tsx with navigation | DONE 2026-11-30 1a02239 | none | src/app/not-found.tsx: 404, one title, noindex only, no canonical, links to /, /menu, /reserveren, /verhuur-en-groepen, /contact; /updates/<unknown> metadata now also noindex (it inherited "index, follow") |
 | 18 | VA-22d | Email in Restaurant JSON-LD | WAIT-JEREMY | Jeremy Q-E | the site keeps the email out of static HTML against spam; JSON-LD would publish it |
-| 19 | VA-20 | Group capacity + Service in JSON-LD | TODO | after VA-14a | |
+| 19 | VA-20 | Group capacity + Service in JSON-LD | DONE 2026-11-30 | after VA-14a | Restaurant maximumAttendeeCapacity 100; Service "Groepen, besloten diners en buy-outs" on the hub with provider #restaurant, Mon-Wed hoursAvailable "op aanvraag", Chef's Choice offer; every fact visible in the hub's opening line |
 | 20 | VA-31 | Real per-page sitemap dates + IndexNow script | TODO | none | |
 | 21 | VA-32 | BreadcrumbList on main pages | TODO | none | |
 | 22 | VA-15 | One rule for groups of 7+ | WAIT-JAN | Jan Q7 | |

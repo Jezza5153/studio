@@ -2,7 +2,7 @@
 // app/(site)/verhuur-en-groepen/page.tsx
 // Server component for speed (no client JS needed)
 import type { Metadata } from "next";
-import { sharedOpenGraph } from "@/lib/site-metadata";
+import { SITE_URL, sharedOpenGraph } from "@/lib/site-metadata";
 
 export const dynamic = "force-static";
 
@@ -49,6 +49,40 @@ const faqs = [
   },
 ];
 
+/**
+ * Het groepsaanbod als Service van het Restaurant (VA-20). Alleen feiten die ook zichtbaar
+ * bovenaan deze pagina staan: capaciteit, ma t/m wo op aanvraag, Chef's Choice EUR 48 p.p.
+ * Geen rich result; het helpt Google en AI-antwoorden het aanbod aan De Tafelaar te koppelen.
+ */
+function serviceJsonLd() {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/verhuur-en-groepen#groepen`,
+    name: "Groepen, besloten diners en buy-outs",
+    serviceType: "Restaurant afhuren en groepsdiners",
+    description:
+      "De Tafelaar op de Kamp in Amersfoort is te huur voor groepen en feesten: 50 tot 60 gasten zittend, tot 100 staand. Maandag t/m woensdag op aanvraag. Chef's Choice vanaf 7 personen voor €48 p.p.",
+    url: `${SITE_URL}/verhuur-en-groepen`,
+    provider: { "@id": `${SITE_URL}#restaurant` },
+    areaServed: { "@type": "City", name: "Amersfoort" },
+    hoursAvailable: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
+        description: "Op aanvraag, voor groepen en besloten gezelschappen",
+      },
+    ],
+    offers: {
+      "@type": "Offer",
+      name: "Chef's Choice",
+      description: "Per persoon, vanaf 7 personen",
+      price: "48",
+      priceCurrency: "EUR",
+    },
+  });
+}
+
 function faqJsonLd() {
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -89,6 +123,7 @@ export default function VerhuurEnGroepenPage() {
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd() }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceJsonLd() }} />
     <div className="relative bg-background">
       {/* light vignette, cheap to paint */}
       <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] bg-gradient-to-b from-primary/5 to-transparent" />
