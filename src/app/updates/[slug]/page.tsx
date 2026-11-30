@@ -21,7 +21,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const story = await getStoryBySlug(slug);
-    if (!story) return { title: "Niet gevonden" };
+    // Zonder robots erfde de 404 "index, follow" van de root layout, naast Next's eigen "noindex".
+    if (!story) return { title: "Niet gevonden", robots: { index: false, follow: true } };
 
     const seoOverride = getSeoOverride(slug);
     const media = parseMedia(story.media as string | null);
