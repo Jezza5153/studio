@@ -47,6 +47,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron, P-08).
+const openUren = openingHours.compact
+  .filter((item) => item.time !== OP_AANVRAAG)
+  .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+  .join(", ");
+
 function buildHomeFaqs(g: GoogleRating) {
   return [
     {
@@ -67,7 +73,7 @@ function buildHomeFaqs(g: GoogleRating) {
     },
     {
       question: "Wat zijn de openingstijden van De Tafelaar?",
-      answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag op aanvraag, voor groepen, besloten feesten en zakelijke diners.",
+      answer: `We zijn open op ${openUren}. Maandag, dinsdag en woensdag op aanvraag, voor groepen, besloten feesten en zakelijke diners.`,
     },
     {
       question: "Kan ik De Tafelaar huren voor een feest?",
@@ -136,7 +142,7 @@ const OOK = [
   {
     href: "/verhuur-en-groepen",
     title: "Ruimte verhuur",
-    text: "Beschikbaar voor feesten en bedrijfsdiners tot circa 100 personen. Op andere dagen in overleg.",
+    text: "Beschikbaar voor feesten en bedrijfsdiners tot circa 100 personen. Maandag t/m woensdag op aanvraag.",
     cta: "Verhuur & groepen →",
   },
   {

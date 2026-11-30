@@ -90,8 +90,9 @@ export const homeContent = {
   hero: {
     headline: "De Tafelaar: Shared Dining Restaurant in Amersfoort",
     tagline: "Samen aan tafel. Gerechten om te delen, grote gezelligheid.",
+    // Valt in de eerste 200 tekens na de H1 (wat ChatGPT als snippet toont): feiten voorop (P-08).
     subhead:
-      "Welkom bij De Tafelaar op de Kamp in Amersfoort centrum. Shared dining voor borrel en diner met lokale seizoensgerechten om te delen. Op 5 minuten van de Flint, open van donderdag t/m zondag.",
+      "Shared dining op de Kamp 8 in Amersfoort centrum: open do t/m zo voor borrel en diner, ma t/m wo op aanvraag voor groepen. Op 5 minuten van de Flint, met lokale seizoensgerechten om te delen.",
 
     kicker: "Restaurant Amersfoort Centrum · Kamp 8",
     entityDefinition:
