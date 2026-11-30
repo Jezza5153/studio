@@ -79,9 +79,10 @@ export default async function PriveDinerAmersfoortPage() {
                         Prive diner bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-                        Op zoek naar een prive diner in Amersfoort? De Tafelaar biedt private dining
-                        met ons shared dining concept. Exclusief tafelen voor groepen, midden in het
-                        centrum op de Kamp.
+                        Privé diner in Amersfoort: huur De Tafelaar af voor je groep. 50 tot 60
+                        gasten zittend, tot 100 staand. Ma t/m wo op aanvraag. Chef&apos;s Choice
+                        vanaf 7 personen voor €48 p.p. Exclusief tafelen met shared dining, midden in
+                        het centrum op de Kamp.
                     </p>
                 </header>
 
