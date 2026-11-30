@@ -23,8 +23,8 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 |---|---|---|---|---|---|
 | 0 | VA-00 | Baseline: commit hours change, skill, this file | DONE 2026-11-30 | none | 3 commits: hours, skill + loop command, this list |
 | 1 | VA-10 | Remove copied Google rating from JSON-LD | DONE 2026-11-30 11d2757 | none | aggregateRating and the settings read gone from the root layout; visible "4.8 op Google" stays; dev JSON-LD clean |
-| 2 | VA-14a | /verhuur-en-groepen: facts in the first 200 chars | DONE 2026-11-30 | none | snippet now: 50-60 zittend, 100 staand, ma t/m wo op aanvraag (anchor to the CTA), Chef's Choice EUR 48 |
-| 3 | VA-14b | /openingstijden: hours in the first 200 chars | TODO | none | |
+| 2 | VA-14a | /verhuur-en-groepen: facts in the first 200 chars | DONE 2026-11-30 22dd702 | none | snippet now: 50-60 zittend, 100 staand, ma t/m wo op aanvraag (anchor to the CTA), Chef's Choice EUR 48 |
+| 3 | VA-14b | /openingstijden: hours in the first 200 chars | DONE 2026-11-30 | none | sentence under the H1 built from openingHours.compact: do, vr-za, zo hours + ma t/m wo op aanvraag |
 | 4 | VA-14c | /contact: address, postcode, phone, email up top | TODO | none | |
 | 5 | VA-14d | /bedrijfsdiner: facts in the first 200 chars | TODO | none | |
 | 6 | VA-14e | /prive-diner: facts in the first 200 chars | TODO | none | |

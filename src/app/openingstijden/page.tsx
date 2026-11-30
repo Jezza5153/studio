@@ -84,6 +84,12 @@ function faqJsonLd(faqs: { question: string; answer: string }[]) {
   });
 }
 
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
+const openUren = openingHours.compact
+  .filter((item) => item.time !== OP_AANVRAAG)
+  .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+  .join(", ");
+
 export default function OpeningstijdenPage() {
   const faqs = buildFaqs();
   return (
@@ -95,9 +101,13 @@ export default function OpeningstijdenPage() {
           <h1 className="font-headline text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
             Openingstijden De Tafelaar Amersfoort
           </h1>
+          {/* De eerste 200 tekens na de H1 zijn wat ChatGPT als snippet toont: daar staan de uren. */}
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-            Wanneer kunt u bij ons terecht voor shared dining, borrel of diner op de Kamp in
-            Amersfoort centrum.
+            De Tafelaar op de Kamp 8 in Amersfoort is open: {openUren}. Maandag t/m woensdag{" "}
+            <Link href={opAanvraag.href} className="text-foreground underline underline-offset-4">
+              op aanvraag
+            </Link>{" "}
+            voor groepen.
           </p>
         </div>
 
