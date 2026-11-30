@@ -48,7 +48,7 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 24 | VA-21b | Parking advice + menu season date | WAIT-JEREMY | Jeremy Q-A, Q-B | |
 | 25 | VA-19b | Publish the kerstmenu | WAIT-JEREMY | Jeremy Q-C | |
 | 26 | VA-30 | Merge weak landing pages (301) + footer to ~6 links | WAIT-DATE | Dec core update done + Jeremy Q-D | |
-| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes (e02dd87). P-02 /bedrijfsdiner 82 -> 88 (H1 with Amersfoort, description with kerstborrel + ma-wo, hours from site-content instead of hardcoded, real zaal photo); blocked on Jan Q1-Q6, Jeremy Q-A (parking), group quotes. Next: P-03 /feestlocatie |
+| 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | TODO | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes (e02dd87). P-02 /bedrijfsdiner 82 -> 88 (H1 with Amersfoort, description with kerstborrel + ma-wo, hours from site-content instead of hardcoded, real zaal photo); blocked on Jan Q1-Q6, Jeremy Q-A (parking), group quotes (8e8bda4). P-03 /feestlocatie 69 -> 84 (title 54 chars, H1 "Feestlocatie in Amersfoort", facts-first opening line, hours from site-content, real reception photo); blocked on Jan Q1-Q6, Q-A, group quotes. Next: P-04 /prive-diner |
 
 ## Item cards
 
@@ -287,7 +287,7 @@ Line numbers are from `origin/main` 229241d plus the hours change; re-find them 
 | /reserveren | 70 | | |
 | /contact | 66 | | |
 | /verhuur-en-groepen | 52 | 88 (30 Nov, after VA-11b/13/14a/20/32 + P-01) | Jan Q1-Q6 (hire terms, prices, reply time: +6); real group-organiser quotes (+5) |
-| /feestlocatie-amersfoort | 50 | | |
+| /feestlocatie-amersfoort | 50 | 84 (30 Nov, after VA-11b/32 + P-03) | Jan Q1-Q6, Q-A parking, group quotes |
 | /bedrijfsdiner-amersfoort | 46 | 88 (30 Nov, after VA-11b/13/14d/32 + P-02) | Jan Q1-Q6 (reply promise, prices), Q-A parking, group quotes |
 | /prive-diner-amersfoort | 44 | | |
 

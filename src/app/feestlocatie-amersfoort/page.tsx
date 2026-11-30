@@ -7,23 +7,31 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PartyPopper, UtensilsCrossed, Clock } from "lucide-react";
 import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { Kruimelpad } from "@/components/kruimelpad";
+import Image from "next/image";
+import { openingHours, OP_AANVRAAG } from "@/content/site-content";
+
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron).
+const openUren = openingHours.compact
+    .filter((item) => item.time !== OP_AANVRAAG)
+    .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+    .join(", ");
 
 export const dynamic = "force-static";
 export const revalidate = 3600; // Google rating/review count refresh hourly (synced by /api/cron/ingest-reviews)
 
 export const metadata: Metadata = {
-    title: { absolute: "Feestlocatie Amersfoort Centrum | Tot 100 Personen | De Tafelaar" },
+    title: { absolute: "Feestlocatie Amersfoort | Tot 100 gasten | De Tafelaar" },
     description:
-        "Feestlocatie in Amersfoort centrum: De Tafelaar op de Kamp. Feest, verjaardag of borrel tot 100 personen. Shared dining, eigen bar, flexibele opstelling.",
+        "Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. 50-60 zittend, tot 100 staand, ma t/m wo op aanvraag.",
     alternates: {
         canonical: "/feestlocatie-amersfoort",
     },
     openGraph: {
         ...sharedOpenGraph,
         images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
-        title: "Feestlocatie Amersfoort Centrum | Tot 100 Personen | De Tafelaar",
+        title: "Feestlocatie Amersfoort | Tot 100 gasten | De Tafelaar",
         description:
-            "Feestlocatie in Amersfoort centrum: feest, verjaardag of borrel tot 100 personen bij De Tafelaar op de Kamp.",
+            "Feestlocatie in Amersfoort centrum: verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp. 50-60 zittend, tot 100 staand, ma t/m wo op aanvraag.",
     },
     keywords: [
         "feestlocatie amersfoort",
@@ -85,12 +93,13 @@ export default async function FeestlocatieAmersfoortPage() {
                         Feestlocatie in Amersfoort Centrum
                     </p>
                     <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
-                        Feest vieren bij De Tafelaar
+                        Feestlocatie in Amersfoort: De Tafelaar op de Kamp
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-                        Op zoek naar een feestlocatie in Amersfoort? De Tafelaar op de Kamp is de
-                        ideale plek voor je verjaardag, borrel of familiefeest. Shared dining tot
-                        100 personen, een eigen bar en een flexibele opstelling.
+                        Vier je verjaardag, borrel of familiefeest bij De Tafelaar op de Kamp in
+                        Amersfoort: 50 tot 60 gasten zittend, tot 100 staand. Ma t/m wo op aanvraag,
+                        Chef&apos;s Choice vanaf 7 personen voor €48 p.p. Shared dining, een eigen bar
+                        en een flexibele opstelling.
                     </p>
                 </header>
 
@@ -145,6 +154,21 @@ export default async function FeestlocatieAmersfoortPage() {
                     </div>
                 </section>
 
+                {/* Echte foto van een gedekte zaal met staande gasten (P-03) */}
+                <figure className="max-w-3xl mx-auto mb-12 overflow-hidden border-2 border-foreground">
+                    <Image
+                        src="/pics/zaal-feest.jpg"
+                        alt="Gasten met een glas bij lange gedekte tafels met etagères en bloemen in De Tafelaar"
+                        width={1024}
+                        height={467}
+                        sizes="(max-width: 768px) 100vw, 768px"
+                        className="w-full h-auto"
+                    />
+                    <figcaption className="bg-white px-4 py-2 text-sm text-muted-foreground">
+                        Een gedekte zaal voor een feestelijke ontvangst bij De Tafelaar.
+                    </figcaption>
+                </figure>
+
                 {/* Content */}
                 <section className="max-w-3xl mx-auto mb-12">
                     <Card className="border-2 border-foreground p-6 sm:p-8">
@@ -174,8 +198,7 @@ export default async function FeestlocatieAmersfoortPage() {
                                 of korter met bus, fiets of taxi. Parkeergarage Beestenmarkt is op
                                 2 minuten loopafstand, ideaal voor gasten die met de auto komen. Met
                                 een {g.ratingText} op Google en {g.countText} reviews weet je dat je feest in goede handen
-                                is. Regulier geopend op donderdag en zondag (17:00-23:00) en vrijdag en zaterdag
-                                (vanaf 15:00); op andere dagen in overleg.
+                                is. Regulier geopend op {openUren}; maandag t/m woensdag op aanvraag.
                             </p>
                         </div>
                     </Card>
