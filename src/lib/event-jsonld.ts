@@ -248,6 +248,59 @@ function eventImage(media: string | null): string {
  * geen evenement is, als datum of tijd niet expliciet in de tekst staat, of als het
  * evenement voorbij is. Meerdere sittings worden elk een eigen Event.
  */
+/** Eindmoment (ms) van het laatste tijdvak; zonder eindtijd telt 23:59 die dag. */
+function eindeMs(details: ParsedEventDetails): number {
+    return Math.max(
+        ...details.slots.map((slot) =>
+            slot.end
+                ? amsterdamDateTime(
+                      details.date,
+                      slot.end,
+                      slot.end.h * 60 + slot.end.mi <= slot.start.h * 60 + slot.start.mi ? 1 : 0,
+                  ).ms
+                : amsterdamDateTime(details.date, { h: 23, mi: 59 }).ms,
+        ),
+    );
+}
+
+/**
+ * Laatste dag die letterlijk op een "Datum:"-regel staat, ook als de regel meerdere dagen
+ * noemt ("5 en 6 april 2026", "30 april t/m 2 mei 2026"). Alleen voor de vraag "is het
+ * voorbij?"; de Event-markup blijft de strenge parseEventDetails gebruiken.
+ */
+function laatsteDatum(body: string): DateParts | null {
+    const maanden = MAANDEN.join("|");
+    const re = new RegExp(`((?:\\d{1,2}\\s*(?:,|en|&|t\\/m|tot en met|tot|-|–)\\s*)*\\d{1,2})\\s+(${maanden})\\s+(\\d{4})`, "gi");
+    let best: DateParts | null = null;
+    for (const l of labeledLines(body).filter((x) => DATE_LABEL.test(x.label))) {
+        for (const m of l.value.toLowerCase().matchAll(re)) {
+            const dagen = (m[1].match(/\d{1,2}/g) ?? []).map(Number);
+            const d: DateParts = { y: Number(m[3]), mo: MAANDEN.indexOf(m[2]) + 1, d: Math.max(...dagen) };
+            if (!isValidDate(d)) continue;
+            const key = (p: DateParts) => p.y * 10000 + p.mo * 100 + p.d;
+            if (!best || key(d) > key(best)) best = d;
+        }
+    }
+    return best;
+}
+
+/**
+ * True als dit een evenement-artikel is waarvan de gelabelde datum voorbij is (VA-18).
+ * Met datum en tijd telt het einde van het laatste tijdvak; met alleen een datum (of
+ * meerdere dagen) het einde van de laatste genoemde dag. Geen leesbare datum: false.
+ */
+export function eventVoorbij(
+    item: Pick<EventSource, "body" | "category" | "type">,
+    now: Date = new Date(),
+): boolean {
+    if (item.category !== "events" || item.type !== "MANUAL" || !item.body) return false;
+    const details = parseEventDetails(item.body);
+    if (details) return now.getTime() > eindeMs(details);
+    const laatste = laatsteDatum(item.body);
+    if (!laatste) return false;
+    return now.getTime() > amsterdamDateTime(laatste, { h: 23, mi: 59 }).ms;
+}
+
 export function buildEventJsonLd(item: EventSource, now: Date = new Date()): Record<string, unknown>[] {
     if (item.category !== "events" || item.type !== "MANUAL") return [];
     const details = parseEventDetails(item.body);

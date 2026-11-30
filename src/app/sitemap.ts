@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { PrismaClient } from "@prisma/client";
 import { VACATURES_BIJGEWERKT, vacatures } from "@/content/vacatures";
 import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
+import { eventVoorbij } from "@/lib/event-jsonld";
 
 const prisma = new PrismaClient();
 
@@ -63,11 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const articles = await prisma.feedItem.findMany({
       where: { type: "MANUAL" },
-      select: { slug: true, publishedAt: true },
+      select: { slug: true, publishedAt: true, category: true, type: true, body: true },
       orderBy: { publishedAt: "desc" },
     });
 
-    articlePages = articles.map((article) => ({
+    // Voorbije evenementen blijven bereikbaar (met een "geweest"-melding), maar niet in de sitemap.
+    articlePages = articles.filter((article) => !eventVoorbij(article)).map((article) => ({
       url: `${base}/updates/${article.slug}`,
       lastModified: article.publishedAt,
       priority: 0.6,
