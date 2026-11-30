@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { formatRating } from "@/lib/google-rating";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -9,7 +8,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { BoekEerlijkEmbed } from "@/components/boekeerlijk-embed";
-import { getSettings } from "@/lib/queries/feed";
 import { persJsonLd } from "@/content/pers";
 import { SITE_NAME, SITE_URL, sharedOpenGraph } from "@/lib/site-metadata";
 
@@ -68,7 +66,7 @@ export const metadata: Metadata = {
   },
 };
 
-function restaurantJsonLd(rating?: number, reviewCount?: number) {
+function restaurantJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -185,33 +183,23 @@ function restaurantJsonLd(rating?: number, reviewCount?: number) {
     currenciesAccepted: "EUR",
   };
 
-  // Live aggregateRating from Google reviews, synced via /api/cron/ingest-reviews
-  if (rating && rating > 0 && reviewCount && reviewCount > 0) {
-    data.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: formatRating(rating),
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: reviewCount,
-    };
-  }
+  // Bewust GEEN aggregateRating: dat was de Google-score, overgenomen in onze eigen markup.
+  // Google's review-snippetregels verbieden scores van andere websites, en een bedrijf dat over
+  // zichzelf reviews toont komt nooit in aanmerking voor sterren (kans op een handmatige actie).
+  // De zichtbare "4.8 op Google" op de pagina's blijft gewoon staan.
 
   return JSON.stringify(data);
 }
 
 
 
-export const revalidate = 3600; // Refresh live rating data every hour
+export const revalidate = 3600; // Pagina's onder deze layout elk uur verversen (o.a. live Google-score op de pagina's zelf)
 
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSettings();
-  const googleRating = settings?.googleRating || 0;
-  const googleReviewCount = settings?.googleReviewCount || 0;
-
   return (
     <html lang="nl" className={cn(inter.variable, playfairDisplay.variable)}>
       <head>
@@ -220,7 +208,7 @@ export default async function RootLayout({
         {/* JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: restaurantJsonLd(googleRating, googleReviewCount) }}
+          dangerouslySetInnerHTML={{ __html: restaurantJsonLd() }}
         />
       </head>
 

@@ -22,7 +22,7 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | # | ID | Item | Status | Gate | Log |
 |---|---|---|---|---|---|
 | 0 | VA-00 | Baseline: commit hours change, skill, this file | DONE 2026-11-30 | none | 3 commits: hours, skill + loop command, this list |
-| 1 | VA-10 | Remove copied Google rating from JSON-LD | TODO | none | |
+| 1 | VA-10 | Remove copied Google rating from JSON-LD | DONE 2026-11-30 | none | aggregateRating and the settings read gone from the root layout; visible "4.8 op Google" stays; dev JSON-LD clean |
 | 2 | VA-14a | /verhuur-en-groepen: facts in the first 200 chars | TODO | none | |
 | 3 | VA-14b | /openingstijden: hours in the first 200 chars | TODO | none | |
 | 4 | VA-14c | /contact: address, postcode, phone, email up top | TODO | none | |
