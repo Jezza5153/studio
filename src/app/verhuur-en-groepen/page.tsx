@@ -104,8 +104,11 @@ export default function VerhuurEnGroepenPage() {
             Verhuur &amp; Groepen bij De Tafelaar Amersfoort
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-            De Tafelaar is te huur voor verschillende evenementen en groepsdiners tot{" "}
-            <strong>±100 personen</strong>. Overdag of in de avond, in overleg is veel mogelijk.
+            De Tafelaar op de Kamp in Amersfoort is te huur voor groepen en feesten:{" "}
+            <strong>50 tot 60 gasten zittend, tot 100 staand</strong>. Ma t/m wo{" "}
+            <Link href="#plan-je-groepsevent" className="text-foreground underline underline-offset-4">op aanvraag</Link>,
+            Chef&apos;s Choice vanaf 7 personen voor €48 p.p. Overdag of in de avond, zakelijk of
+            privé: in overleg is veel mogelijk.
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -235,8 +238,8 @@ export default function VerhuurEnGroepenPage() {
           </div>
         </section>
 
-        {/* CTA (unchanged) */}
-        <section>
+        {/* CTA */}
+        <section id="plan-je-groepsevent" className="scroll-mt-24">
           <Card className="border-2 border-foreground overflow-hidden">
             <div className="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
