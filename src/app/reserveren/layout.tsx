@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
 import { sharedOpenGraph } from "@/lib/site-metadata";
 import Link from "next/link";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, MapPin, Users, Phone } from "lucide-react";
-import { OP_AANVRAAG, opAanvraag } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
+
+// Alle uren op deze pagina komen uit site-content (enige bron), ook in de FAQ (P-07).
+const openUren = openingHours.compact
+    .filter((item) => item.time !== OP_AANVRAAG)
+    .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+    .join(", ");
+const bijgewerkt = new Date(`${openingHours.bijgewerkt}T12:00:00Z`).toLocaleDateString("nl-NL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Amsterdam",
+});
 
 export const metadata: Metadata = {
     title: { absolute: "Reserveren bij De Tafelaar | Tafel boeken in Amersfoort" },
@@ -38,7 +50,7 @@ const reserverenFaqs = [
     },
     {
         question: "Hoe laat kan ik reserveren?",
-        answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag op aanvraag, voor groepen en besloten gezelschappen: neem daarvoor contact met ons op.",
+        answer: `We zijn open op ${openUren}. Maandag, dinsdag en woensdag op aanvraag, voor groepen en besloten gezelschappen: neem daarvoor contact met ons op.`,
     },
     {
         question: "Kan ik reserveren voor een grote groep?",
@@ -86,20 +98,30 @@ export default function ReserverenLayout({
                         <Card className="border-2 border-foreground p-5">
                             <div className="flex items-center gap-2 text-primary mb-3">
                                 <Clock className="h-5 w-5" />
-                                <CardTitle className="text-lg">Openingstijden</CardTitle>
+                                <h3 className="font-headline text-lg font-extrabold leading-none tracking-tight">Openingstijden</h3>
                             </div>
                             <dl className="space-y-1 text-sm">
-                                <div className="flex justify-between"><dt>Ma t/m wo</dt><dd><Link href={opAanvraag.href} className="font-medium text-primary underline underline-offset-4">{OP_AANVRAAG}</Link></dd></div>
-                                <div className="flex justify-between"><dt>Donderdag</dt><dd className="text-muted-foreground">17:00-23:00</dd></div>
-                                <div className="flex justify-between"><dt>Vrijdag</dt><dd className="text-muted-foreground">15:00-00:00</dd></div>
-                                <div className="flex justify-between"><dt>Zaterdag</dt><dd className="text-muted-foreground">15:00-00:00</dd></div>
-                                <div className="flex justify-between"><dt>Zondag</dt><dd className="text-muted-foreground">17:00-23:00</dd></div>
+                                {openingHours.compact.map((item) => (
+                                    <div key={item.day} className="flex justify-between">
+                                        <dt>{item.day}</dt>
+                                        <dd>
+                                            {item.time === OP_AANVRAAG ? (
+                                                <Link href={opAanvraag.href} className="font-medium text-primary underline underline-offset-4">{OP_AANVRAAG}</Link>
+                                            ) : (
+                                                <span className="text-muted-foreground tabular-nums">{item.time.replace(" - ", "-")}</span>
+                                            )}
+                                        </dd>
+                                    </div>
+                                ))}
                             </dl>
+                            <p className="mt-2 text-xs text-muted-foreground">
+                                Bijgewerkt op <time dateTime={openingHours.bijgewerkt}>{bijgewerkt}</time>
+                            </p>
                         </Card>
                         <Card className="border-2 border-foreground p-5">
                             <div className="flex items-center gap-2 text-primary mb-3">
                                 <MapPin className="h-5 w-5" />
-                                <CardTitle className="text-lg">Locatie</CardTitle>
+                                <h3 className="font-headline text-lg font-extrabold leading-none tracking-tight">Locatie</h3>
                             </div>
                             <address className="not-italic text-sm space-y-1 text-muted-foreground">
                                 <p className="font-medium text-foreground">De Tafelaar</p>
@@ -125,9 +147,17 @@ export default function ReserverenLayout({
                             De Tafelaar is geschikt voor groepen tot circa 100 personen, van een
                             intiem diner tot een groot feest of bedrijfsdiner. Vanaf 7 personen bieden
                             we het Chef&apos;s Choice arrangement aan (€48 p.p.), optioneel aangevuld
-                            met een wijnarrangement van Korte Garde (€28 p.p.). Neem telefonisch
-                            contact op om de mogelijkheden te bespreken.
+                            met een wijnarrangement van Korte Garde (€28 p.p.). Op maandag t/m woensdag
+                            openen we op aanvraag speciaal voor jullie groep.
                         </p>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                            <Link href="/verhuur-en-groepen#offerte">
+                                <Button>Vraag een offerte aan</Button>
+                            </Link>
+                            <Button asChild variant="outline">
+                                <a href="tel:+31634127932">Bel +31 6 341 279 32</a>
+                            </Button>
+                        </div>
                     </Card>
                 </section>
 
