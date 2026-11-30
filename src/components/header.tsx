@@ -96,7 +96,8 @@ export function Header() {
             height={80}
             sizes="144px"
             className="h-8 w-auto md:h-10"
-            priority
+            // Geen priority/eager: die gaven een preload die op elke pagina met de hero-foto
+            // concurreerde. Standaard (lazy) laadt de browser het zichtbare logo toch meteen (VA-22b).
           />
         </Link>
 

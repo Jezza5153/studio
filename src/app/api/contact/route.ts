@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
-import { CONTACT_MAX, CONTACT_ONDERWERPEN } from "@/lib/contact-form";
+import {
+  CONTACT_MAX,
+  CONTACT_ONDERWERPEN,
+  GROEP_DAGDELEN,
+  GROEP_GASTEN,
+  GROEP_GELEGENHEDEN,
+  GROEP_OPSTELLINGEN,
+  vandaagNL,
+} from "@/lib/contact-form";
 import { contactDetails } from "@/content/site-content";
 
 // Contactformulier: verstuurt het bericht via Resend naar de mailbox van het restaurant.
@@ -35,6 +43,23 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]);
 const tekst = (v: unknown) => (typeof v === "string" ? v.replace(/\u0000/g, "").trim() : "");
 const eenRegel = (s: string) => s.replace(/[\r\n\t]+/g, " ");
 
+/** Waarde uit een vaste lijst, of "" als die er niet in staat. */
+function uitLijst(v: unknown, lijst: readonly string[]): string {
+  const s = tekst(v);
+  return lijst.includes(s) ? s : "";
+}
+
+/** "2026-12-12" -> "zaterdag 12 december 2026" */
+function datumNL(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("nl-NL", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Amsterdam",
+  });
+}
+
 function fout(status: number, error: string, errors?: Record<string, string>) {
   return NextResponse.json({ ok: false, error, ...(errors ? { errors } : {}) }, { status });
 }
@@ -68,6 +93,17 @@ export async function POST(req: Request) {
   const bericht = tekst(body.bericht);
   const onderwerp = CONTACT_ONDERWERPEN.find((o) => o.value === body.onderwerp) ?? CONTACT_ONDERWERPEN[0];
 
+  // Groepsaanvraag: extra velden, bovenaan in de mail en in de onderwerpregel.
+  const isGroep = onderwerp.value === "groep";
+  const flexibel = tekst(body.flexibel) === "ja";
+  const datum = tekst(body.datum);
+  const gastenTekst = tekst(body.gasten);
+  const gasten = /^\d{1,4}$/.test(gastenTekst) ? Number(gastenTekst) : NaN;
+  const gelegenheid = uitLijst(body.gelegenheid, GROEP_GELEGENHEDEN);
+  const dagdeel = uitLijst(body.dagdeel, GROEP_DAGDELEN);
+  const opstelling = uitLijst(body.opstelling, GROEP_OPSTELLINGEN);
+  const budget = eenRegel(tekst(body.budget));
+
   const errors: Record<string, string> = {};
   // Zo min mogelijk drempels: naam, een bericht, en een e-mailadres OF telefoonnummer om te kunnen antwoorden.
   if (!naam) errors.naam = "Vul je naam in.";
@@ -75,21 +111,49 @@ export async function POST(req: Request) {
   if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > CONTACT_MAX.email)) errors.email = "Dit e-mailadres klopt niet helemaal.";
   if (telefoon && !/^[+()\d\s.-]{6,30}$/.test(telefoon)) errors.telefoon = "Dit telefoonnummer klopt niet helemaal.";
   if (!email && !telefoon) errors.email = "Vul je e-mailadres of telefoonnummer in, dan kunnen we je antwoorden.";
-  if (!bericht) errors.bericht = "Schrijf je vraag of bericht.";
+  if (isGroep) {
+    if (!flexibel) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(datum) || Number.isNaN(Date.parse(`${datum}T12:00:00Z`))) {
+        errors.datum = "Kies een datum, of vink aan dat je flexibel bent.";
+      } else if (datum < vandaagNL()) {
+        errors.datum = "Deze datum is al geweest.";
+      }
+    }
+    if (!Number.isInteger(gasten) || gasten < GROEP_GASTEN.min || gasten > GROEP_GASTEN.max) {
+      errors.gasten = `Vul het aantal gasten in (${GROEP_GASTEN.min} tot ${GROEP_GASTEN.max}).`;
+    }
+    if (budget.length > CONTACT_MAX.budget) errors.budget = "Houd het budget kort, bijvoorbeeld \"€50 p.p.\".";
+  }
+  // Bij een groepsaanvraag zeggen de velden genoeg; dan mag het bericht leeg blijven.
+  if (!bericht && !isGroep) errors.bericht = "Schrijf je vraag of bericht.";
   else if (bericht.length > CONTACT_MAX.bericht) errors.bericht = `Je bericht is te lang (maximaal ${CONTACT_MAX.bericht} tekens).`;
   else if ((bericht.match(/https?:\/\/|www\./gi) ?? []).length > 2) errors.bericht = "Haal de links uit je bericht, dan komt het zeker aan.";
   if (Object.keys(errors).length) return fout(400, "Controleer de velden hieronder.", errors);
 
   const to = process.env.CONTACT_TO_EMAIL || TO_DEFAULT;
   const from = process.env.CONTACT_FROM_EMAIL || FROM_DEFAULT;
+  const groepRegels = isGroep
+    ? [
+        `Datum: ${flexibel || !datum ? "flexibel" : datumNL(datum)}`,
+        `Gasten: ${gasten}`,
+        `Gelegenheid: ${gelegenheid || "niet opgegeven"}`,
+        `Dagdeel: ${dagdeel || "niet opgegeven"}`,
+        `Opstelling: ${opstelling || "niet opgegeven"}`,
+        `Budget: ${budget || "niet opgegeven"}`,
+        "",
+      ]
+    : [];
   const regels = [
+    ...groepRegels,
     `Onderwerp: ${onderwerp.label}`,
     `Naam: ${naam}`,
     `E-mail: ${email || "niet opgegeven"}`,
     `Telefoon: ${telefoon || "niet opgegeven"}`,
   ];
-  const text = `Nieuw bericht via tafelaaramersfoort.nl\n\n${regels.join("\n")}\n\n${bericht}\n\n${email ? `Met "Beantwoorden" gaat je antwoord direct naar ${email}.` : `Geen e-mailadres opgegeven: bel ${telefoon} terug.`}`;
-  const html = `<p>Nieuw bericht via tafelaaramersfoort.nl</p><p>${regels.map(esc).join("<br>")}</p><p style="white-space:pre-wrap">${esc(bericht)}</p><p style="color:#666">${email ? `Met "Beantwoorden" gaat je antwoord direct naar ${esc(email)}.` : `Geen e-mailadres opgegeven: bel ${esc(telefoon)} terug.`}</p>`;
+  const inhoud = bericht || "(geen extra bericht)";
+  const text = `Nieuw bericht via tafelaaramersfoort.nl\n\n${regels.join("\n")}\n\n${inhoud}\n\n${email ? `Met "Beantwoorden" gaat je antwoord direct naar ${email}.` : `Geen e-mailadres opgegeven: bel ${telefoon} terug.`}`;
+  const html = `<p>Nieuw bericht via tafelaaramersfoort.nl</p><p>${regels.map(esc).join("<br>")}</p><p style="white-space:pre-wrap">${esc(inhoud)}</p><p style="color:#666">${email ? `Met "Beantwoorden" gaat je antwoord direct naar ${esc(email)}.` : `Geen e-mailadres opgegeven: bel ${esc(telefoon)} terug.`}</p>`;
+  const groepLabel = isGroep ? `[Groep ${gasten} pers., ${flexibel || !datum ? "datum flexibel" : datum.split("-").reverse().join("-")}] ` : "";
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -99,7 +163,7 @@ export async function POST(req: Request) {
         from,
         to: [to],
         ...(email ? { reply_to: email } : {}),
-        subject: `Website: ${onderwerp.label}, van ${naam}`,
+        subject: `${groepLabel}Website: ${onderwerp.label}, van ${naam}`,
         text,
         html,
       }),

@@ -29,18 +29,27 @@ export const metadata: Metadata = {
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { FaqList } from "@/components/faq-list";
-import { contactDetails, reservationFaq, openingHours } from "@/content/site-content";
+import { contactDetails, reservationFaq, openingHours, OP_AANVRAAG, opAanvraag, groepen } from "@/content/site-content";
 import { Phone, Info, MapPin, Mail } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { ContactForm } from "@/components/contact-form";
 import { contactFormulierAan } from "@/lib/contact-form";
+import { Kruimelpad } from "@/components/kruimelpad";
+import Image from "next/image";
+
+const bijgewerkt = new Date(`${openingHours.bijgewerkt}T12:00:00Z`).toLocaleDateString("nl-NL", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Amsterdam",
+});
 
 // --- FAQ override for "grote groep" (module-level for JSON-LD) ---
-const GROEP_ANTWOORD =
-  "Vanaf 7 personen hebben wij een chef's choice arrangement. Reserveer hier eventueel meerdere tafels voor en bel/mail ons bij uitzonderingen, dieetwensen of andere bijzonderheden. Bij opmerkingen krijgen we niet meteen een melding namelijk en kunnen we er misschien geen rekening mee houden.";
+// De regel voor 7+ komt uit site-content (groepen.regelVanaf7, VA-15); de praktische tip blijft hier.
+const GROEP_ANTWOORD = `${groepen.regelVanaf7} Bel of mail ons bij uitzonderingen, dieetwensen of andere bijzonderheden: van een opmerking bij de reservering krijgen we niet meteen een melding, dus misschien kunnen we er dan geen rekening mee houden.`;
 
 const modifiedFaq = reservationFaq.map((item) =>
   item.question?.toLowerCase().includes("grote groep reserveren")
@@ -80,12 +89,24 @@ export default function ReserverenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: contactFaqJsonLd() }} />
       <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-20">
       {/* Hero */}
+      <Kruimelpad items={[{ name: "Contact", path: "/contact" }]} className="mb-6" />
       <div className="text-center mb-12 md:mb-14">
         <h1 className="font-headline text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
           Contact De Tafelaar Amersfoort
         </h1>
+        {/* De eerste 200 tekens na de H1 zijn wat ChatGPT als snippet toont: adres en telefoon voorop.
+            Het e-mailadres blijft bewust uit de ruwe HTML (ObfuscatedEmail, tegen spam). */}
         <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-          {formulierAan ? "Reserveer online, bel of stuur ons een bericht." : "Reserveer online, bel of mail."} We zitten op de Kamp 8, op 5 minuten lopen van Theater de Flint.
+          {addressLines.join(", ")}
+          {hasDialablePhone && (
+            <>
+              {" · "}
+              <a href={`tel:${dialPhone}`} className="text-foreground underline underline-offset-4">
+                {rawPhone}
+              </a>
+            </>
+          )}
+          . {formulierAan ? "Reserveer online, bel of stuur ons een bericht." : "Reserveer online, bel of mail."} We zitten op 5 minuten lopen van Theater de Flint.
         </p>
       </div>
 
@@ -95,9 +116,9 @@ export default function ReserverenPage() {
         <div className="lg:col-span-2">
           <Card className="border-2 border-foreground bg-white">
             <CardHeader className="pb-4 md:pb-6">
-              <CardTitle className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight">
+              <h2 className="font-headline text-2xl font-extrabold leading-none sm:text-3xl tracking-tight">
                 Reserveer uw tafel
-              </CardTitle>
+              </h2>
             </CardHeader>
             <CardContent className="pt-0">
               <p className="text-muted-foreground leading-relaxed">
@@ -169,9 +190,9 @@ export default function ReserverenPage() {
           {formulierAan && (
             <Card id="bericht" className="mt-8 scroll-mt-24 border-2 border-foreground bg-white">
               <CardHeader className="pb-4 md:pb-6">
-                <CardTitle className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight">
+                <h2 className="font-headline text-2xl font-extrabold leading-none sm:text-3xl tracking-tight">
                   Stuur ons een bericht
-                </CardTitle>
+                </h2>
                 <p className="text-muted-foreground leading-relaxed">
                   Een vraag, een groep, een feest of catering? Laat het ons weten, we reageren per e-mail.
                 </p>
@@ -187,9 +208,9 @@ export default function ReserverenPage() {
         <div className="space-y-8">
           <Card className="border-2 border-foreground bg-white">
             <CardHeader className="pb-3 md:pb-4">
-              <CardTitle className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight">
-                Veelgestelde Vragen
-              </CardTitle>
+              <h2 className="font-headline text-2xl font-extrabold leading-none sm:text-3xl tracking-tight">
+                Veelgestelde vragen
+              </h2>
             </CardHeader>
             <CardContent className="pt-0">
               <FaqList faqs={modifiedFaq} />
@@ -198,20 +219,30 @@ export default function ReserverenPage() {
 
           <Card className="border-2 border-foreground bg-white">
             <CardHeader className="pb-3 md:pb-4">
-              <CardTitle className="font-headline text-xl tracking-tight">Openingstijden</CardTitle>
+              <h2 className="font-headline text-xl font-extrabold leading-none tracking-tight">Openingstijden</h2>
             </CardHeader>
             <CardContent className="pt-0">
               <ul className="text-sm text-muted-foreground divide-y">
                 {openingHours.schedule.map((s) => (
                   <li key={s.day} className="flex justify-between py-2">
                     <span className="font-medium text-foreground">{s.day}</span>
-                    <span className="tabular-nums">{s.time}</span>
+                    {s.time === OP_AANVRAAG ? (
+                      <Link href={opAanvraag.href} className="font-medium text-primary underline underline-offset-4">
+                        {s.time}
+                      </Link>
+                    ) : (
+                      <span className="tabular-nums">{s.time}</span>
+                    )}
                   </li>
                 ))}
               </ul>
+              <p className="text-xs text-foreground mt-3">{opAanvraag.tekst}</p>
               {openingHours.footer && (
                 <p className="text-xs text-muted-foreground mt-3">{openingHours.footer}</p>
               )}
+              <p className="text-xs text-muted-foreground mt-1">
+                Bijgewerkt op <time dateTime={openingHours.bijgewerkt}>{bijgewerkt}</time>
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -222,6 +253,15 @@ export default function ReserverenPage() {
           <h2 className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-4">
             Bereikbaarheid
           </h2>
+          {/* Zo herken je de deur (P-06) */}
+          <Image
+            src="/pics/gevel-avond.jpg"
+            alt="De gevel van De Tafelaar op de Kamp 8 in Amersfoort bij avond"
+            width={858}
+            height={480}
+            sizes="(max-width: 768px) 100vw, 720px"
+            className="mb-4 h-auto w-full border-2 border-foreground"
+          />
           <div className="space-y-4 text-muted-foreground">
             <p>
               De Tafelaar ligt op de Kamp 8, midden in het centrum van Amersfoort. Theater de Flint

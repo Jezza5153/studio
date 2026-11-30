@@ -10,7 +10,7 @@ import { kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
 
 export const metadata: Metadata = {
     title: { absolute: "Menu De Tafelaar Amersfoort | Dinerkaart Shared Dining" },
-    description: "Bekijk de menukaart van De Tafelaar in Amersfoort centrum: shared dining gerechten van €3,50-€15,50. Kazen, charcuterie, vegetarisch en seizoensgebonden. Kamp 8.",
+    description: "Menukaart van De Tafelaar in Amersfoort: shared dining van €3,50 tot €15,50, Chef's Choice €48 p.p. Kazen, charcuterie, vegetarisch en seizoensgebonden.",
     alternates: {
         canonical: "/menu",
     },

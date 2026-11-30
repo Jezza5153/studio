@@ -2,29 +2,34 @@
 // app/(site)/verhuur-en-groepen/page.tsx
 // Server component for speed (no client JS needed)
 import type { Metadata } from "next";
-import { sharedOpenGraph } from "@/lib/site-metadata";
+import { SITE_URL, sharedOpenGraph } from "@/lib/site-metadata";
+import { Kruimelpad } from "@/components/kruimelpad";
+import { groepen, euro } from "@/content/site-content";
 
 export const dynamic = "force-static";
 
+const afhuren = `vanaf ${euro(groepen.afhurenVanaf)} per dagdeel`;
+const [hollands, luxe] = groepen.drankarrangementen;
+
 export const metadata: Metadata = {
-  title: { absolute: "Feestlocatie & Groepen Amersfoort | De Tafelaar" },
-  description:
-    "Feest, bedrijfsdiner of groepsuitje in Amersfoort? De Tafelaar: verhuur tot 100 personen vlakbij de Flint. Chef's Choice vanaf 7 pers.",
+  // De hub claimt "afhuren / groepen"; "feestlocatie" is van /feestlocatie-amersfoort (P-01).
+  title: { absolute: "Restaurant afhuren & groepen Amersfoort | De Tafelaar" },
+  description: `Huur De Tafelaar af op de Kamp in Amersfoort, ${afhuren}: ${groepen.capaciteit}. Ma t/m wo op aanvraag. Vraag een offerte aan.`,
   alternates: {
     canonical: "/verhuur-en-groepen",
   },
   openGraph: {
     ...sharedOpenGraph,
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
-    title: "Feestlocatie & Bedrijfsdiner Amersfoort | De Tafelaar",
-    description: "Unieke locatie voor feesten, borrels en zakelijke diners tot 100 personen. Op loopafstand van de Flint.",
+    title: "Restaurant afhuren & groepen Amersfoort | De Tafelaar",
+    description: `Huur De Tafelaar af op de Kamp in Amersfoort, ${afhuren}: ${groepen.capaciteit}. Ma t/m wo op aanvraag, Chef's Choice €48 p.p.`,
   },
   keywords: [
-    "feestlocatie amersfoort",
-    "privé diner amersfoort",
-    "bedrijfsdiner amersfoort",
-    "groepsarrangement restaurant",
-    "locatie huren amersfoort centrum",
+    "restaurant afhuren amersfoort",
+    "groepsdiner amersfoort",
+    "restaurant voor groepen amersfoort",
+    "besloten diner amersfoort",
+    "restaurant amersfoort maandag open",
     "zakelijk diner flint",
   ],
 };
@@ -33,21 +38,83 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: "Hoeveel personen passen er bij De Tafelaar?",
-    answer: "Tot circa 100 personen staand, 50-60 personen zittend. De opstelling is flexibel en stemmen we af op jullie wensen.",
+    answer: `${groepen.zittend} gasten zittend en tot ${groepen.staand} staand. Op het terras is plek voor ${groepen.terrasZittend} gasten zittend. De opstelling is flexibel en stemmen we af op jullie wensen.`,
+  },
+  {
+    question: "Wat kost het om De Tafelaar af te huren?",
+    answer: `De hele zaak afhuren kost ${groepen.zaalhuur}; eten en drinken komen erbij. Op vrijdag en zaterdag op aanvraag. Voor de drank is er een borrelarrangement per persoon per uur: ${hollands.naam} ${euro(hollands.prijs)}, of ${luxe.naam.toLowerCase()} ${euro(luxe.prijs)} met ${luxe.inclusief}. We vragen ${groepen.aanbetaling}; annuleren kan ${groepen.annuleren}.`,
   },
   {
     question: "Wat is het Chef's Choice arrangement?",
     answer: "Vanaf 7 personen serveren we een Chef's Choice: een rijke selectie borrelplanken, koude en warme gerechten om te delen. Prijs: €48 per persoon. Optioneel bijpassend wijnarrangement voor €28 p.p.",
   },
   {
-    question: "Kan ik De Tafelaar ook overdag of op dinsdag en woensdag huren?",
-    answer: "Ja, in overleg is veel mogelijk. Neem contact met ons op om de mogelijkheden te bespreken voor overdag of buiten onze reguliere openingstijden.",
+    question: "Kan ik De Tafelaar ook overdag of op maandag, dinsdag of woensdag huren?",
+    answer: "Ja. Op maandag, dinsdag en woensdag zijn we op aanvraag open, zonder minimum aantal gasten: dan openen we de zaak speciaal voor jullie groep, besloten feest of zakelijk diner. Overdag is ook veel mogelijk. Neem contact met ons op om een datum en de mogelijkheden te bespreken.",
   },
   {
     question: "Houden jullie rekening met allergieën en dieetwensen?",
     answer: "Absoluut. Geef allergieën en dieetwensen vooraf door, dan past de keuken het menu aan. We werken met verse, lokale producten en bieden vegetarische en vegan opties.",
   },
 ];
+
+/**
+ * Het groepsaanbod als Service van het Restaurant (VA-20, prijzen VA-12). Alleen feiten die ook
+ * zichtbaar op deze pagina staan: capaciteit, afhuurprijs, ma t/m wo op aanvraag, Chef's Choice
+ * EUR 48 p.p. en de drankarrangementen (alles uit `groepen` in site-content).
+ * Geen rich result; het helpt Google en AI-antwoorden het aanbod aan De Tafelaar te koppelen.
+ */
+function serviceJsonLd() {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/verhuur-en-groepen#groepen`,
+    name: "Groepen, besloten diners en buy-outs",
+    serviceType: "Restaurant afhuren en groepsdiners",
+    description: `De Tafelaar op de Kamp in Amersfoort is te huur voor groepen en feesten: ${groepen.capaciteit}, zaalhuur voor de hele zaak ${afhuren}. Maandag t/m woensdag op aanvraag. Chef's Choice vanaf 7 personen voor €48 p.p.`,
+    url: `${SITE_URL}/verhuur-en-groepen`,
+    provider: { "@id": `${SITE_URL}#restaurant` },
+    areaServed: { "@type": "City", name: "Amersfoort" },
+    hoursAvailable: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
+        description: "Op aanvraag, voor groepen en besloten gezelschappen",
+      },
+    ],
+    offers: [
+      {
+        "@type": "Offer",
+        name: "De hele zaak afhuren",
+        description: "Zaalhuur per dagdeel, eten en drinken komen erbij; vrijdag en zaterdag op aanvraag",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          minPrice: groepen.afhurenVanaf,
+          priceCurrency: "EUR",
+          unitText: "dagdeel",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Chef's Choice",
+        description: "Per persoon, vanaf 7 personen",
+        price: "48",
+        priceCurrency: "EUR",
+      },
+      ...groepen.drankarrangementen.map((d) => ({
+        "@type": "Offer",
+        name: `Borrelarrangement ${d.naam}`,
+        description: d.inclusief ? `Per persoon per uur, met ${d.inclusief}` : "Per persoon per uur",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: d.prijs.toFixed(2),
+          priceCurrency: "EUR",
+          unitText: "persoon per uur",
+        },
+      })),
+    ],
+  });
+}
 
 function faqJsonLd() {
   return JSON.stringify({
@@ -63,7 +130,7 @@ function faqJsonLd() {
 
 import Image from "next/image";
 import Link from "next/link";
-import { contactDetails } from "@/content/site-content";
+import { GroepAanvraag } from "@/components/groep-aanvraag";
 import {
   Card,
   CardContent,
@@ -81,7 +148,6 @@ import {
   Wine,
   Beer,
   Coffee,
-  Phone,
   Clock,
   ShieldCheck,
 } from "lucide-react";
@@ -90,12 +156,14 @@ export default function VerhuurEnGroepenPage() {
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd() }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceJsonLd() }} />
     <div className="relative bg-background">
       {/* light vignette, cheap to paint */}
       <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] bg-gradient-to-b from-primary/5 to-transparent" />
 
       <div className="relative container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-24">
         {/* Header */}
+        <Kruimelpad items={[{ name: "Groepen en verhuur", path: "/verhuur-en-groepen" }]} className="mb-6" />
         <header className="text-center mb-10 sm:mb-12">
           <p className="mb-4 inline-block bg-foreground px-3.5 py-[7px] text-[11px] font-bold uppercase tracking-[0.2em] text-background">
             Verhuur &amp; Groepen
@@ -104,8 +172,11 @@ export default function VerhuurEnGroepenPage() {
             Verhuur &amp; Groepen bij De Tafelaar Amersfoort
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-            De Tafelaar is te huur voor verschillende evenementen en groepsdiners tot{" "}
-            <strong>±100 personen</strong>. Overdag of in de avond, in overleg is veel mogelijk.
+            De Tafelaar op de Kamp in Amersfoort is te huur voor groepen en feesten:{" "}
+            <strong>{groepen.capaciteit}</strong>, zaalhuur voor de hele zaak {afhuren}. Ma t/m wo{" "}
+            <Link href="#offerte" className="text-foreground underline underline-offset-4">op aanvraag</Link>,
+            Chef&apos;s Choice vanaf 7 personen voor €48 p.p. Overdag of in de avond, zakelijk of
+            privé: in overleg is veel mogelijk.
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -149,6 +220,14 @@ export default function VerhuurEnGroepenPage() {
               eigen smaak heeft. We stemmen graag af op jullie wensen en eventuele dieet- of
               allergie-informatie.
             </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Kerstborrel, personeelsfeest of nieuwjaarsborrel met je team? Bekijk de mogelijkheden
+              voor{" "}
+              <Link href="/bedrijfsdiner-amersfoort#kerstborrel" className="text-foreground underline underline-offset-4">
+                een kerstborrel of bedrijfsdiner
+              </Link>
+              .
+            </p>
           </div>
 
           {/* HERO IMAGE */}
@@ -188,10 +267,11 @@ export default function VerhuurEnGroepenPage() {
                 <Users className="h-5 w-5" />
                 <CardTitle className="text-lg">Ruimte &amp; opstelling</CardTitle>
               </div>
-              <CardDescription>Tot ±100 personen</CardDescription>
+              <CardDescription>Tot {groepen.staand} personen</CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground leading-relaxed">
-              Feesten en partijen tot ongeveer 100 personen (staand).
+              Een zittend diner voor {groepen.zittend} gasten of een staand feest tot{" "}
+              {groepen.staand}. Op het terras {groepen.terrasZittend} plaatsen.
             </CardContent>
           </Card>
 
@@ -209,14 +289,58 @@ export default function VerhuurEnGroepenPage() {
           </Card>
         </section>
 
+        {/* In het kort: cijfers uit `groepen` in site-content (Jan, 30-11-2026, VA-12). */}
+        <section className="mb-12" aria-labelledby="in-het-kort">
+          <h2 id="in-het-kort" className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-4">
+            Groepen bij De Tafelaar in het kort
+          </h2>
+          <Card className="border-2 border-foreground overflow-hidden">
+            <table className="w-full text-sm sm:text-base">
+              <tbody>
+                {[
+                  ["Zittend diner", `${groepen.zittend} gasten`],
+                  ["Staande borrel of feest", `tot ${groepen.staand} gasten`],
+                  ["Terras", `${groepen.terrasZittend} gasten zittend`],
+                  ["De hele zaak afhuren", groepen.afhurenTekst],
+                  ["Maandag t/m woensdag", `${groepen.maWoTekst}: dan openen we de zaak speciaal voor jullie`],
+                  ["Donderdag t/m zondag", "binnen onze openingstijden, in overleg"],
+                  ["Chef's Choice (vanaf 7 personen)", "€48 p.p."],
+                  ["Wijnarrangement", "€28 p.p."],
+                  ...groepen.drankarrangementen.map((d) => [
+                    `Borrelarrangement ${d.naam}`,
+                    `${euro(d.prijs)} p.p. per uur${d.inclusief ? `, met ${d.inclusief}` : ""}`,
+                  ]),
+                  ["Borrel (Lekker Borrelen)", "€12,50 p.p."],
+                  ["Tot hoe laat", groepen.eindtijd],
+                  ["Aanbetaling", groepen.aanbetaling],
+                  ["Annuleren", `kan ${groepen.annuleren}`],
+                  ["Reactie op je aanvraag", groepen.reactietijd],
+                  ["Dieetwensen en allergieën", "vooraf doorgeven, de keuken past het menu aan"],
+                ].map(([label, waarde]) => (
+                  <tr key={label} className="border-b border-dashed border-border last:border-b-0">
+                    <th scope="row" className="px-4 py-2.5 text-left font-semibold align-top sm:px-6">{label}</th>
+                    <td className="px-4 py-2.5 text-muted-foreground sm:px-6">{waarde}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </section>
+
         {/* Gallery */}
         <section className="mb-12">
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {[
-              "/pics/huiskamer-vol.jpg",
-              "/pics/zaal-gasten.jpg",
-              "/pics/gevel-avond.jpg",
-            ].map((src, i) => (
+              {
+                src: "/pics/huiskamer-vol.jpg",
+                alt: "Volle huiskamer van De Tafelaar: gasten delen gerechten aan houten tafels, met de open keuken op de achtergrond",
+              },
+              {
+                src: "/pics/zaal-gasten.jpg",
+                alt: "Gasten aan lange tafels in de zaal van De Tafelaar, met wandlampen en planten",
+              },
+              { src: "/pics/gevel-avond.jpg", alt: "De gevel van De Tafelaar op de Kamp 8 in Amersfoort bij avond" },
+            ].map(({ src, alt }, i) => (
               <div
                 key={src}
                 className={`overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""
@@ -224,7 +348,7 @@ export default function VerhuurEnGroepenPage() {
               >
                 <Image
                   src={src}
-                  alt="Sfeerimpressie De Tafelaar"
+                  alt={alt}
                   width={i === 0 ? 1200 : 600}
                   height={i === 0 ? 900 : 600}
                   className="w-full h-full object-cover"
@@ -235,32 +359,8 @@ export default function VerhuurEnGroepenPage() {
           </div>
         </section>
 
-        {/* CTA (unchanged) */}
-        <section>
-          <Card className="border-2 border-foreground overflow-hidden">
-            <div className="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h2 className="font-headline text-2xl font-extrabold sm:text-3xl md:text-4xl">
-                  Plan je groepsevent bij De Tafelaar
-                </h2>
-                <p className="text-base sm:text-lg text-foreground/90 mt-2">
-                  Laat ons weten welke datum je in gedachten hebt en het aantal personen.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/contact?onderwerp=groep#bericht" prefetch={false}>
-                  <Button className="">Contactformulier</Button>
-                </Link>
-                <Button asChild variant="outline" className="">
-                  <a href={`tel:${contactDetails.phone.replace(/[^\d+]/g, "")}`}>
-                    <Phone className="mr-2 h-4 w-4" />
-                    Bel ons
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </Card>
-        </section>
+        {/* Groepsaanvraag: formulier met datum, gasten, gelegenheid (VA-11b), anker #offerte */}
+        <GroepAanvraag titel="Plan je groepsevent bij De Tafelaar" />
 
         {/* Visible FAQ */}
         <section className="mt-12">

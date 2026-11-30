@@ -9,7 +9,7 @@ import { ReserveerButton } from "@/components/reserveer-button";
 import { Kicker, SectionLabel, Chip, Sticker, Ticker } from "@/components/compositie";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 import { MAANDEN, huidigeMaandIndex, seizoenLabel } from "@/lib/seizoen";
-import { homeContent, makers, makersIntro, contactDetails, openingHours } from "@/content/site-content";
+import { homeContent, makers, makersIntro, contactDetails, openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { persMedia } from "@/content/pers";
 import { kerstdiner, kerstdinerActief, KERSTDINER_PAD } from "@/content/kerstdiner";
 
@@ -47,6 +47,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00", uit site-content (enige bron, P-08).
+const openUren = openingHours.compact
+  .filter((item) => item.time !== OP_AANVRAAG)
+  .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+  .join(", ");
+
 function buildHomeFaqs(g: GoogleRating) {
   return [
     {
@@ -67,7 +73,7 @@ function buildHomeFaqs(g: GoogleRating) {
     },
     {
       question: "Wat zijn de openingstijden van De Tafelaar?",
-      answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag gesloten.",
+      answer: `We zijn open op ${openUren}. Maandag, dinsdag en woensdag op aanvraag, voor groepen, besloten feesten en zakelijke diners.`,
     },
     {
       question: "Kan ik De Tafelaar huren voor een feest?",
@@ -136,7 +142,7 @@ const OOK = [
   {
     href: "/verhuur-en-groepen",
     title: "Ruimte verhuur",
-    text: "Beschikbaar voor feesten en bedrijfsdiners tot circa 100 personen. Op andere dagen in overleg.",
+    text: "Beschikbaar voor feesten en bedrijfsdiners tot circa 100 personen. Maandag t/m woensdag op aanvraag.",
     cta: "Verhuur & groepen →",
   },
   {
@@ -508,7 +514,7 @@ export default async function Home() {
               We zoeken collega&apos;s voor de bediening, de leiding en de keuken
             </h2>
             <p className="mt-2 max-w-2xl text-[15px] text-white/90">
-              Assistent bedrijfsleider (marktconform), bediening, eerste medewerker, kok en afwasser/keukenhulp (vanaf €15,21 per uur). Een klein team, lokale producten en vaste vrije dagen.
+              Assistent bedrijfsleider (marktconform), bediening, eerste medewerker, kok en afwasser/keukenhulp (vanaf €15,21 per uur). Een klein team, lokale producten en standaard vrije dagen.
             </p>
           </div>
           <div className="border-t-[5px] border-foreground px-7 py-6 md:border-l-[5px] md:border-t-0 md:px-10">
@@ -543,7 +549,15 @@ export default async function Home() {
                 {openingHours.schedule.map((row) => (
                   <tr key={row.day} className="border-b border-dashed border-border last:border-b-0">
                     <td className="px-6 py-2.5">{row.day}</td>
-                    <td className={`px-6 py-2.5 text-right font-semibold tabular-nums ${row.time === "Gesloten" ? "text-primary" : ""}`}>{row.time}</td>
+                    <td className="px-6 py-2.5 text-right font-semibold tabular-nums">
+                      {row.time === OP_AANVRAAG ? (
+                        <Link href={opAanvraag.href} className="text-primary underline underline-offset-4">
+                          {row.time}
+                        </Link>
+                      ) : (
+                        row.time
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

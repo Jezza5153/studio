@@ -22,7 +22,7 @@ export const dynamic = "force-static";
 const overOnsFaqs = [
   {
     question: "Wanneer is De Tafelaar geopend?",
-    answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag gesloten. Feestdagen kunnen afwijken.",
+    answer: "Donderdag 17:00-23:00, vrijdag en zaterdag 15:00-00:00, zondag 17:00-23:00. Maandag, dinsdag en woensdag op aanvraag, voor groepen en besloten gezelschappen. Feestdagen kunnen afwijken.",
   },
   {
     question: "Wat maakt De Tafelaar anders dan andere restaurants in Amersfoort?",
@@ -434,7 +434,6 @@ export default function OverOnsPage() {
         <section className="text-center">
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/over-onze-makers"><Button variant="outline" className="">Onze makers</Button></Link>
-            <Link href="/filosofie"><Button variant="outline" className="">Onze filosofie</Button></Link>
             <Link href="/duurzaam-restaurant-amersfoort"><Button variant="outline" className="">Duurzaam eten</Button></Link>
             <Link href="/impressie"><Button variant="outline" className="">Impressie</Button></Link>
           </div>

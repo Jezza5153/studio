@@ -47,12 +47,71 @@ Kamp 8
   },
 };
 
+/**
+ * Ma t/m wo hebben we geen vaste openingstijden, maar openen we op aanvraag voor groepen en
+ * besloten gezelschappen (Jan, 30-11-2026: "in plaats van gesloten ... op aanvraag").
+ * Bewust NIET in de Restaurant JSON-LD (layout.tsx): daar staan alleen de uren waarop iedereen
+ * zonder afspraak binnen kan lopen, anders sturen Google en ChatGPT mensen voor een dichte deur.
+ */
+export const OP_AANVRAAG = "Op aanvraag";
+
+export const opAanvraag = {
+  tekst:
+    "Op maandag, dinsdag en woensdag openen we op aanvraag voor groepen, besloten feesten en zakelijke diners.",
+  href: "/verhuur-en-groepen",
+  linkLabel: "Vraag een datum aan",
+};
+
+/** Bedrag als "€8,50" of "€395". */
+export function euro(bedrag: number): string {
+  return Number.isInteger(bedrag) ? `€${bedrag}` : `€${bedrag.toFixed(2).replace(".", ",")}`;
+}
+
+const ZITTEND = 62;
+const STAAND = 100;
+const EINDE = "01:00";
+const AFHUREN = 395;
+
+/**
+ * Groepen en de zaak afhuren: de cijfers van Jan (30-11-2026, VA-12 en VA-15). De groepspagina's,
+ * hun FAQ's en de Service JSON-LD lezen hieruit: verander een cijfer alleen hier.
+ * De huiskamer is de zaak zelf (geen aparte ruimte): 62 zittend, 100 staand.
+ * De €395 is zaalhuur: eten en drinken komen erbij (Jan 30-11, bevestigd door Jeremy).
+ */
+export const groepen = {
+  zittend: ZITTEND,
+  staand: STAAND,
+  terrasZittend: 36,
+  capaciteit: `${ZITTEND} gasten zittend, tot ${STAAND} staand`,
+  /** De hele zaak afhuren: zaalhuur vanaf dit bedrag per dagdeel, eten en drinken komen erbij. Vrijdag en zaterdag op aanvraag. */
+  afhurenVanaf: AFHUREN,
+  zaalhuur: `vanaf €${AFHUREN} zaalhuur per dagdeel`,
+  afhurenTekst: `vanaf €${AFHUREN} zaalhuur per dagdeel, eten en drinken komen erbij; vrijdag en zaterdag op aanvraag`,
+  /** Ma t/m wo: geen minimum aantal gasten (Jan: "Er is niet een vanaf"). */
+  maWoTekst: "op aanvraag, zonder minimum aantal gasten",
+  /** Borrel-drankarrangementen, prijs per persoon per uur. */
+  drankarrangementen: [
+    { naam: "Hollands assortiment", prijs: 8.5, inclusief: null },
+    { naam: "Luxe assortiment", prijs: 10.5, inclusief: "speciaalbier en alle wijnen per glas" },
+  ],
+  aanbetaling: "50% bij akkoord",
+  annuleren: "tot een maand van tevoren",
+  /** Jan: "zo laat ze zelf aangeven max 01:00". */
+  eindtijd: `zo laat als jullie willen, uiterlijk ${EINDE}`,
+  eindtijdUiterlijk: EINDE,
+  /** Jan: "binnen 1 dag". Staat ook bij het offerteformulier (GroepAanvraag). */
+  reactietijd: "binnen 1 dag",
+  /** Groepen vanaf 7 mogen online reserveren (Jan: "Mag online"). Eén regel voor de hele site. */
+  regelVanaf7:
+    "Ook met 7 personen of meer reserveer je gewoon online, eventueel met meerdere tafels. Vanaf 7 personen serveren we het Chef's Choice arrangement (€48 p.p.).",
+};
+
 export const openingHours = {
   title: "Openingstijden",
   schedule: [
-    { day: "Maandag", time: "Gesloten" },
-    { day: "Dinsdag", time: "Gesloten" },
-    { day: "Woensdag", time: "Gesloten" },
+    { day: "Maandag", time: OP_AANVRAAG },
+    { day: "Dinsdag", time: OP_AANVRAAG },
+    { day: "Woensdag", time: OP_AANVRAAG },
     { day: "Donderdag", time: "17:00 - 23:00" },
     { day: "Vrijdag", time: "15:00 - 00:00" },
     { day: "Zaterdag", time: "15:00 - 00:00" },
@@ -60,21 +119,24 @@ export const openingHours = {
   ],
   /** Korte weergave voor de footer */
   compact: [
-    { day: "Ma t/m wo", time: "Gesloten" },
+    { day: "Ma t/m wo", time: OP_AANVRAAG },
     { day: "Donderdag", time: "17:00 - 23:00" },
     { day: "Vr en za", time: "15:00 - 00:00" },
     { day: "Zondag", time: "17:00 - 23:00" },
   ],
   footer:
     "Let op: openingstijden kunnen afwijken tijdens feestdagen en evenementen.",
+  /** Datum van de laatste wijziging van de uren hierboven (zichtbaar op /openingstijden). Bijwerken bij elke wijziging. */
+  bijgewerkt: "2026-11-30",
 };
 
 export const homeContent = {
   hero: {
     headline: "De Tafelaar: Shared Dining Restaurant in Amersfoort",
     tagline: "Samen aan tafel. Gerechten om te delen, grote gezelligheid.",
+    // Valt in de eerste 200 tekens na de H1 (wat ChatGPT als snippet toont): feiten voorop (P-08).
     subhead:
-      "Welkom bij De Tafelaar op de Kamp in Amersfoort centrum. Shared dining voor borrel en diner met lokale seizoensgerechten om te delen. Op 5 minuten van de Flint, open van donderdag t/m zondag.",
+      "Shared dining op de Kamp 8 in Amersfoort centrum: open do t/m zo voor borrel en diner, ma t/m wo op aanvraag voor groepen. Op 5 minuten van de Flint, met lokale seizoensgerechten om te delen.",
 
     kicker: "Restaurant Amersfoort Centrum · Kamp 8",
     entityDefinition:
@@ -148,8 +210,7 @@ export const reservationFaq = [
   },
   {
     question: "Kan ik voor een grote groep reserveren?",
-    answer:
-      "Absoluut. Voor groepen vanaf 7 personen vragen we u om telefonisch of per e-mail contact met ons op te nemen, zodat we de mogelijkheden kunnen bespreken.",
+    answer: `Absoluut. ${groepen.regelVanaf7} Wil je de hele zaak afhuren of komen op maandag t/m woensdag? Vraag dan een offerte aan.`,
   },
   {
     question: "Is het restaurant rolstoeltoegankelijk?",

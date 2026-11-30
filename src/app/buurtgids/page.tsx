@@ -52,7 +52,7 @@ const buurtgidsFaqs = [
   {
     question: "Kan ik voor een Flint-voorstelling eten bij De Tafelaar?",
     answer:
-      "Zeker! We raden aan om rond 17:15 of 17:45 te reserveren als je voor een voorstelling wilt eten. Onze shared dining gerechten zijn snel te serveren zodat je op tijd in het theater zit. Gerechten kosten €3,50-€15.",
+      "Zeker! We raden aan om rond 17:15 of 17:45 te reserveren als je voor een voorstelling wilt eten. Onze shared dining gerechten zijn snel te serveren zodat je op tijd in het theater zit. Gerechten kosten €3,50-€15,50.",
   },
 ];
 
@@ -91,7 +91,7 @@ export default function BuurtgidsPage() {
               </p>
               <p>
                 Op vrijdag en zaterdag openen we al om 15:00, waardoor je ruim de tijd hebt
-                voor een vroeg diner of een rustige borrel. Gerechten kosten €3,50-€15, een
+                voor een vroeg diner of een rustige borrel. Gerechten kosten €3,50-€15,50, een
                 compleet diner gemiddeld €25-35 per persoon. Reserveer online of bel +31 6 341 279 32.
               </p>
             </div>

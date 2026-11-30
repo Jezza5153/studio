@@ -1,4 +1,4 @@
-import { contactDetails, navLinks, meerLinks, openingHours } from "@/content/site-content";
+import { contactDetails, navLinks, meerLinks, openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import Image from "next/image";
 import Link from "next/link";
 import { kerstdiner, kerstdinerActief, KERSTDINER_PAD } from "@/content/kerstdiner";
@@ -88,7 +88,16 @@ export function Footer() {
                   className={`flex justify-between px-3 py-2 ${i % 2 === 0 ? "bg-background/5" : ""}`}
                 >
                   <span className="text-background/60">{item.day}</span>
-                  <span className="font-semibold tabular-nums text-background">{item.time}</span>
+                  {item.time === OP_AANVRAAG ? (
+                    <Link
+                      href={opAanvraag.href}
+                      className="font-semibold text-background underline underline-offset-4 hover:text-secondary"
+                    >
+                      {item.time}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold tabular-nums text-background">{item.time}</span>
+                  )}
                 </div>
               ))}
             </div>

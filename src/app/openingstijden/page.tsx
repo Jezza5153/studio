@@ -6,16 +6,35 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { MapPin, Phone } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
-import { openingHours } from "@/content/site-content";
+import { openingHours, OP_AANVRAAG, opAanvraag } from "@/content/site-content";
 import { KerstdinerMelding } from "@/components/kerstdiner-melding";
 import { kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
+import { Kruimelpad } from "@/components/kruimelpad";
+import Image from "next/image";
 
 export const dynamic = "force-static";
+
+// Alle uren op deze pagina komen uit site-content (enige bron), ook in meta, FAQ en lopende tekst (P-05).
+// "donderdag 17:00-23:00, vr en za 15:00-00:00, zondag 17:00-23:00"
+const openUren = openingHours.compact
+  .filter((item) => item.time !== OP_AANVRAAG)
+  .map((item) => `${item.day.toLowerCase()} ${item.time.replace(" - ", "-")}`)
+  .join(", ");
+const urenVan = (dag: string) => openingHours.schedule.find((s) => s.day === dag)?.time ?? "";
+const opent = (dag: string) => urenVan(dag).split(" - ")[0];
+const vanTot = (dag: string) => urenVan(dag).replace(" - ", " tot ");
+const bijgewerkt = new Date(`${openingHours.bijgewerkt}T12:00:00Z`).toLocaleDateString("nl-NL", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Amsterdam",
+});
+const META = `Openingstijden De Tafelaar, Kamp 8 Amersfoort: ${openUren}. Ma t/m wo op aanvraag voor groepen.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Openingstijden De Tafelaar Amersfoort | Wanneer open?" },
   description:
-    "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00, ma t/m wo gesloten. Reserveer online of bel ons.",
+    META,
   alternates: {
     canonical: "/openingstijden",
   },
@@ -24,7 +43,7 @@ export const metadata: Metadata = {
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
     title: "Openingstijden De Tafelaar Amersfoort | Wanneer Open",
     description:
-      "Openingstijden De Tafelaar, Kamp 8 Amersfoort: do 17:00-23:00, vr en za 15:00-00:00, zo 17:00-23:00, ma t/m wo gesloten. Reserveer online of bel ons.",
+      META,
   },
   keywords: [
     "openingstijden de tafelaar",
@@ -41,7 +60,12 @@ function buildFaqs() {
   {
     question: "Wanneer is De Tafelaar open?",
     answer:
-      "De Tafelaar is open op donderdag van 17:00 tot 23:00, op vrijdag en zaterdag van 15:00 tot 00:00 en op zondag van 17:00 tot 23:00. Op maandag, dinsdag en woensdag zijn wij gesloten.",
+      `De Tafelaar is open op ${openUren}. Op maandag, dinsdag en woensdag openen we op aanvraag voor groepen, besloten feesten en zakelijke diners.`,
+  },
+  {
+    question: "Kan ik op maandag, dinsdag of woensdag bij De Tafelaar terecht?",
+    answer:
+      "Ja, op aanvraag. Op die dagen hebben we geen vaste openingstijden, maar openen we graag voor een groep, een besloten feest of een zakelijk diner. Dan openen we de zaak speciaal voor jullie. Vraag een datum aan via de pagina Verhuur en groepen of bel +31 6 341 279 32.",
   },
   {
     question: "Is De Tafelaar open op feestdagen?",
@@ -52,7 +76,7 @@ function buildFaqs() {
   {
     question: "Kan ik ook in de middag langskomen?",
     answer:
-      "Op vrijdag en zaterdag openen we om 15:00, ideaal voor een middagborrel met kazen, charcuterie en gerechten om te delen. Op donderdag en zondag openen we om 17:00.",
+      `Op vrijdag en zaterdag openen we om ${opent("Vrijdag")}, ideaal voor een middagborrel met kazen, charcuterie en gerechten om te delen. Op donderdag en zondag openen we om ${opent("Donderdag")}.`,
   },
   {
     question: "Kan ik bij De Tafelaar afhalen?",
@@ -86,13 +110,18 @@ export default function OpeningstijdenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqs) }} />
       <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 sm:py-16 md:py-24">
         {/* Hero */}
+        <Kruimelpad items={[{ name: "Openingstijden", path: "/openingstijden" }]} className="mb-6" />
         <div className="text-center mb-12">
           <h1 className="font-headline text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
             Openingstijden De Tafelaar Amersfoort
           </h1>
+          {/* De eerste 200 tekens na de H1 zijn wat ChatGPT als snippet toont: daar staan de uren. */}
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-            Wanneer kunt u bij ons terecht voor shared dining, borrel of diner op de Kamp in
-            Amersfoort centrum.
+            De Tafelaar op de Kamp 8 in Amersfoort is open: {openUren}. Maandag t/m woensdag{" "}
+            <Link href={opAanvraag.href} className="text-foreground underline underline-offset-4">
+              op aanvraag
+            </Link>{" "}
+            voor groepen.
           </p>
         </div>
 
@@ -102,7 +131,7 @@ export default function OpeningstijdenPage() {
             <div className="space-y-4 text-muted-foreground">
               <p>
                 De Tafelaar is een shared dining restaurant op de Kamp 8 in Amersfoort centrum. Wij serveren
-                seizoensgebonden gerechten om te delen, met lokale producten van makers uit de regio. Gerechten kosten €3,50-€15, een compleet diner gemiddeld €25-35 per persoon. Voor groepen
+                seizoensgebonden gerechten om te delen, met lokale producten van makers uit de regio. Gerechten kosten €3,50-€15,50, een compleet diner gemiddeld €25-35 per persoon. Voor groepen
                 vanaf 7 personen bieden we het Chef&apos;s Choice arrangement aan (€48 p.p.).
               </p>
               <p>
@@ -112,8 +141,9 @@ export default function OpeningstijdenPage() {
               </p>
               <p>
                 <strong className="text-foreground">Borrel of vroeg diner:</strong> op vrijdag en zaterdag
-                openen we om 15:00, ideaal voor een middagborrel met kazen, charcuterie en
-                gerechten, of een vroege start van je diner. Op donderdag en zondag zijn we open van 17:00 tot 23:00 met de volledige dinerkaart.
+                openen we om {opent("Vrijdag")}, ideaal voor een middagborrel met kazen, charcuterie en
+                gerechten, of een vroege start van je diner. Op donderdag en zondag zijn we open van{" "}
+                {vanTot("Donderdag")} met de volledige dinerkaart.
               </p>
             </div>
           </Card>
@@ -133,14 +163,32 @@ export default function OpeningstijdenPage() {
                   <li key={item.day} className="flex justify-between items-center py-4">
                     <span className="font-semibold text-base sm:text-lg">{item.day}</span>
                     <div className="text-right">
-                      <span className="text-base sm:text-lg text-muted-foreground">{item.time}</span>
+                      {item.time === OP_AANVRAAG ? (
+                        <Link
+                          href={opAanvraag.href}
+                          className="text-base sm:text-lg font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+                        >
+                          {item.time}
+                        </Link>
+                      ) : (
+                        <span className="text-base sm:text-lg text-muted-foreground">{item.time}</span>
+                      )}
                     </div>
                   </li>
                 ))}
               </ul>
             </CardContent>
-            <CardFooter className="border-t-2 border-foreground bg-secondary p-4">
+            <CardFooter className="flex-col gap-2 border-t-2 border-foreground bg-secondary p-4">
+              <p className="text-sm text-foreground text-center w-full">
+                {opAanvraag.tekst}{" "}
+                <Link href={opAanvraag.href} className="font-semibold text-primary underline underline-offset-4">
+                  {opAanvraag.linkLabel}
+                </Link>
+              </p>
               <p className="text-sm text-muted-foreground text-center w-full">{openingHours.footer}</p>
+              <p className="text-xs text-muted-foreground text-center w-full">
+                Bijgewerkt op <time dateTime={openingHours.bijgewerkt}>{bijgewerkt}</time>
+              </p>
             </CardFooter>
           </Card>
         </div>
@@ -151,6 +199,15 @@ export default function OpeningstijdenPage() {
             <h2 className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-4">
               Locatie
             </h2>
+            {/* Zo herken je de deur (P-05) */}
+            <Image
+              src="/pics/gevel-avond.jpg"
+              alt="De gevel van De Tafelaar op de Kamp 8 in Amersfoort bij avond"
+              width={858}
+              height={480}
+              sizes="(max-width: 768px) 100vw, 640px"
+              className="mb-4 h-auto w-full border-2 border-foreground"
+            />
             <div className="space-y-3 text-muted-foreground">
               <p className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-primary" />

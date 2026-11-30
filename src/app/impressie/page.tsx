@@ -184,7 +184,7 @@ export default async function ImpressiePage() {
             <strong>Rock City Brewing</strong> voor ambachtelijke bieren,{" "}
             <strong>Korte Garde</strong> voor wijnen en{" "}
             <strong>Boot Koffie</strong> uit Amersfoort voor onze espresso.
-            Onze gerechten liggen tussen <strong>€&nbsp;3,50 en €&nbsp;15</strong>;
+            Onze gerechten liggen tussen <strong>€&nbsp;3,50 en €&nbsp;15,50</strong>;
             reken op gemiddeld <strong>€&nbsp;25-35&nbsp;p.p.</strong> voor een
             compleet diner. Of je nu komt voor een borrel na het theater, een
             uitgebreid diner met vrienden of een romantische avond, de sfeer

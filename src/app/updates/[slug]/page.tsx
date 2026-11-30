@@ -6,7 +6,7 @@ import { getStoryBySlug, getRelatedStories, getAdjacentStories, getLatestStories
 import { parseArticleSections, extractMetaDescription } from "@/lib/article-utils";
 import { CATEGORY_LABELS } from "@/lib/constants";
 import { getSeoOverride, buildFaqJsonLd } from "@/lib/seo-overrides";
-import { buildEventJsonLd } from "@/lib/event-jsonld";
+import { buildEventJsonLd, eventVoorbij } from "@/lib/event-jsonld";
 import { ArticleHero } from "@/components/article/ArticleHero";
 import { ArticleMetaBar } from "@/components/article/ArticleMetaBar";
 import { ArticleBody } from "@/components/article/ArticleBody";
@@ -21,7 +21,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const story = await getStoryBySlug(slug);
-    if (!story) return { title: "Niet gevonden" };
+    // Zonder robots erfde de 404 "index, follow" van de root layout, naast Next's eigen "noindex".
+    if (!story) return { title: "Niet gevonden", robots: { index: false, follow: true } };
 
     const seoOverride = getSeoOverride(slug);
     const media = parseMedia(story.media as string | null);
@@ -137,7 +138,11 @@ export default async function StoryPage({ params }: PageProps) {
     // Event JSON-LD. A hand-written override wins; otherwise the Event is built from the
     // explicit "Datum:" / "Vanaf:" / "Prijs:" lines in the article (only for upcoming
     // events with a date and a time). Never both, so there is at most one set of Events.
-    if (seoOverride?.eventJsonLd) {
+    // Voorbij evenement: geen Event-markup (ook niet uit een override) en een "geweest"-melding.
+    const voorbij = eventVoorbij(story);
+    if (voorbij) {
+        // niets: Google wil geen EventScheduled in het verleden
+    } else if (seoOverride?.eventJsonLd) {
         if (Array.isArray(seoOverride.eventJsonLd)) {
             graphItems.push(...seoOverride.eventJsonLd);
         } else {
@@ -200,6 +205,20 @@ export default async function StoryPage({ params }: PageProps) {
                                 </>
                             )}
                         </div>
+
+                        {voorbij && (
+                            <div role="note" className="mt-4 border-2 border-foreground bg-secondary px-4 py-3 text-sm text-foreground">
+                                <strong>Dit evenement is geweest.</strong> Kijk wat er nu op de agenda staat, of
+                                plan een avond met je eigen groep.{" "}
+                                <Link href="/agenda" className="font-semibold underline underline-offset-4">
+                                    Naar de agenda
+                                </Link>
+                                {" · "}
+                                <Link href="/verhuur-en-groepen" className="font-semibold underline underline-offset-4">
+                                    Groepen en verhuur
+                                </Link>
+                            </div>
+                        )}
 
                         {/* Rating (reviews) */}
                         {isReview && story.rating && (

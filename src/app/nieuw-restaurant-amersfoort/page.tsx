@@ -42,7 +42,7 @@ const faqs = [
     },
     {
         question: "Wanneer is De Tafelaar open?",
-        answer: "Donderdag van 17:00 tot 23:00, vrijdag en zaterdag van 15:00 tot 00:00, zondag van 17:00 tot 23:00. Maandag, dinsdag en woensdag zijn we gesloten.",
+        answer: "Donderdag van 17:00 tot 23:00, vrijdag en zaterdag van 15:00 tot 00:00, zondag van 17:00 tot 23:00. Maandag, dinsdag en woensdag openen we op aanvraag, voor groepen en besloten gezelschappen.",
     },
     {
         question: "Moet ik reserveren?",
@@ -110,7 +110,12 @@ export default function NieuwRestaurantAmersfoortPage() {
                             <p>Donderdag 17:00-23:00</p>
                             <p>Vrijdag en zaterdag 15:00-00:00</p>
                             <p>Zondag 17:00-23:00</p>
-                            <p>Maandag t/m woensdag gesloten</p>
+                            <p>
+                                Maandag t/m woensdag{" "}
+                                <Link href="/verhuur-en-groepen" className="font-medium text-primary underline underline-offset-4">
+                                    op aanvraag
+                                </Link>
+                            </p>
                         </CardContent>
                     </Card>
                 </div>

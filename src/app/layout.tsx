@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { formatRating } from "@/lib/google-rating";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -9,7 +8,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { BoekEerlijkEmbed } from "@/components/boekeerlijk-embed";
-import { getSettings } from "@/lib/queries/feed";
 import { persJsonLd } from "@/content/pers";
 import { SITE_NAME, SITE_URL, sharedOpenGraph } from "@/lib/site-metadata";
 
@@ -44,9 +42,8 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: siteName,
-  alternates: {
-    canonical: siteUrl,
-  },
+  // Geen canonical hier: elke pagina zet haar eigen (/ in page.tsx). Een canonical in de root
+  // layout gaf elke pagina zonder eigen canonical (404, /admin) een canonical naar de homepage.
   openGraph: {
     ...sharedOpenGraph,
     title: siteTitle,
@@ -54,10 +51,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [{ url: "/pics/terras-kamp.jpg", width: 1800, height: 1200 }],
   },
+  // Geen title/description hier: anders droeg elke subpagina de homepage-tekst in twitter:title.
+  // Zonder die velden valt X terug op de og:title en og:description van de pagina zelf (VA-22b).
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
     images: ["/pics/terras-kamp.jpg"],
   },
   robots: { index: true, follow: true },
@@ -68,7 +65,7 @@ export const metadata: Metadata = {
   },
 };
 
-function restaurantJsonLd(rating?: number, reviewCount?: number) {
+function restaurantJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -83,14 +80,8 @@ function restaurantJsonLd(rating?: number, reviewCount?: number) {
     ],
     description: siteDescription,
     slogan: "Shared dining met lokale makers op de Kamp",
-    servesCuisine: [
-      "Shared Dining",
-      "Bourgondisch",
-      "Nederlands",
-      "Europees",
-      "Seizoensgebonden",
-      "Vegetarisch",
-    ],
+    // Alleen keukens; "shared dining" en "seizoensgebonden" zijn geen keuken en staan in description/slogan.
+    servesCuisine: ["Bourgondisch", "Nederlands", "Europees", "Vegetarisch"],
     priceRange: "€€",
     acceptsReservations: true,
     hasMenu: `${siteUrl}/menu`,
@@ -103,6 +94,8 @@ function restaurantJsonLd(rating?: number, reviewCount?: number) {
       "restaurant amersfoort, shared dining, lokaal, seizoensgebonden, vlakbij flint, borrel amersfoort, afhalen amersfoort",
     smokingAllowed: false,
     publicAccess: true,
+    // Ook zichtbaar op de groepspagina's ("tot 100 staand"); zittend 62 (groepen in site-content).
+    maximumAttendeeCapacity: 100,
 
     address: {
       "@type": "PostalAddress",
@@ -185,33 +178,23 @@ function restaurantJsonLd(rating?: number, reviewCount?: number) {
     currenciesAccepted: "EUR",
   };
 
-  // Live aggregateRating from Google reviews, synced via /api/cron/ingest-reviews
-  if (rating && rating > 0 && reviewCount && reviewCount > 0) {
-    data.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: formatRating(rating),
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: reviewCount,
-    };
-  }
+  // Bewust GEEN aggregateRating: dat was de Google-score, overgenomen in onze eigen markup.
+  // Google's review-snippetregels verbieden scores van andere websites, en een bedrijf dat over
+  // zichzelf reviews toont komt nooit in aanmerking voor sterren (kans op een handmatige actie).
+  // De zichtbare "4.8 op Google" op de pagina's blijft gewoon staan.
 
   return JSON.stringify(data);
 }
 
 
 
-export const revalidate = 3600; // Refresh live rating data every hour
+export const revalidate = 3600; // Pagina's onder deze layout elk uur verversen (o.a. live Google-score op de pagina's zelf)
 
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSettings();
-  const googleRating = settings?.googleRating || 0;
-  const googleReviewCount = settings?.googleReviewCount || 0;
-
   return (
     <html lang="nl" className={cn(inter.variable, playfairDisplay.variable)}>
       <head>
@@ -220,7 +203,7 @@ export default async function RootLayout({
         {/* JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: restaurantJsonLd(googleRating, googleReviewCount) }}
+          dangerouslySetInnerHTML={{ __html: restaurantJsonLd() }}
         />
       </head>
 

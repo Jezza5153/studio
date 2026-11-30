@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Beer, UtensilsCrossed, Clock } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
+import { groepen, euro } from "@/content/site-content";
+
+const [hollands, luxe] = groepen.drankarrangementen;
 
 export const dynamic = "force-static";
 export const revalidate = 3600; // Google rating/review count refresh hourly (synced by /api/cron/ingest-reviews)
@@ -48,7 +51,7 @@ const faqs = [
     },
     {
         question: "Kan ik met een groep borrelen?",
-        answer: "Absoluut, we kunnen tot circa 100 personen ontvangen. Vanaf 7 personen bieden we een Chef's Choice borrel-arrangement aan. Neem contact op voor de mogelijkheden.",
+        answer: `Absoluut, we ontvangen tot ${groepen.staand} personen staand. Vanaf 7 personen bieden we een Chef's Choice borrel-arrangement aan. Voor de drank is er een borrelarrangement per persoon per uur: ${hollands.naam} ${euro(hollands.prijs)}, of ${luxe.naam.toLowerCase()} ${euro(luxe.prijs)} met ${luxe.inclusief}. Neem contact op voor de mogelijkheden.`,
     },
 ];
 
@@ -152,7 +155,8 @@ export default async function BorrelAmersfoortPage() {
                             bestelt een paar gerechten van de kaart om te delen. Gerechten
                             variëren van EUR 3,50 tot EUR 15,50. Kom je met een grotere groep? Vanaf 7
                             personen stellen we een Chef&apos;s Choice borrel-arrangement samen
-                            (EUR 48 p.p.). We hebben ruimte voor tot circa 100 gasten.
+                            (EUR 48 p.p.). Voor de drank is er een borrelarrangement vanaf {euro(hollands.prijs)} p.p.
+                            per uur. We hebben ruimte voor tot {groepen.staand} gasten.
                         </p>
                         <p>
                             De Tafelaar zit op Kamp 8 in het centrum van Amersfoort, op 5 minuten

@@ -51,7 +51,7 @@ function buildFaqs(g: GoogleRating) {
     },
     {
         question: "Is De Tafelaar geschikt voor een date of groep?",
-        answer: "Absoluut. Of je nu met z'n twee\u00ebn komt voor een romantisch diner of met een grotere groep: shared dining past altijd. Vanaf 7 personen bieden we een Chef's Choice arrangement aan. We kunnen tot circa 100 gasten ontvangen.",
+        answer: "Absoluut. Of je nu met z'n tweeën komt voor een romantisch diner of met een grotere groep: shared dining past altijd. Vanaf 7 personen bieden we een Chef's Choice arrangement aan. We kunnen tot circa 100 gasten ontvangen.",
     },
     ];
 }
@@ -112,7 +112,7 @@ export default async function UitEtenAmersfoortPage() {
                             </div>
                         </CardHeader>
                         <CardContent className="text-sm text-muted-foreground">
-                            Ingredi\u00ebnten van 14+ regionale producenten. Van Farmfields groenten tot Boot Koffie.
+                            Ingrediënten van 14+ regionale producenten. Van Farmfields groenten tot Boot Koffie.
                         </CardContent>
                     </Card>
 
