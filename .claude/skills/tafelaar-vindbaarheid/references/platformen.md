@@ -56,7 +56,8 @@ bing.com/forbusiness. Can import from Google Business Profile: import, then chec
 documented "by appointment" option: Thu to Sun only, "op aanvraag" in the description. OpenAI names
 Microsoft as a search partner for ChatGPT, but not Bing Places as a data source: treat that link as
 unproven. Bing Webmaster Tools: submit the sitemap, use AI Performance > Topics Portfolio to find group
-queries where others are cited, and wire IndexNow (the key file is in `/public`, nothing pings yet).
+queries where others are cited, and ping changed pages after each deploy with `node scripts/indexnow.mjs <paths>` (key file in
+`/public`; first sent 30 Nov 2026, 9 URLs, 200 OK).
 Leave the new ai-grounding and training settings on default (allow); never add noarchive or nocache.
 
 ## Tripadvisor (ranks page 1 for afhuren, bedrijfsdiner, groepsdiner)

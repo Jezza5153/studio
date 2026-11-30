@@ -3,13 +3,39 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { FeedItem, Settings } from "@prisma/client";
+import Link from "next/link";
 import { TONIGHT_STATUS_CONFIG } from "@/lib/constants";
+import { opAanvraag } from "@/content/site-content";
 
 // ─── TonightStatusCard ─────────────────────────────────────────────
 function TonightStatusCard({ settings }: { settings: Settings | null }) {
     if (!settings) return null;
 
     const c = TONIGHT_STATUS_CONFIG[settings.tonightStatus] || TONIGHT_STATUS_CONFIG.OPEN;
+
+    // Ma t/m wo (gezet door /agenda): geen tafel reserveren, wel een datum aanvragen.
+    if (settings.tonightStatus === "OP_AANVRAAG") {
+        return (
+            <Link
+                href={opAanvraag.href}
+                className={`block w-full border p-4 text-left transition-all hover:shadow-md ${c.bg}`}
+            >
+                <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    Vanavond
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                    <span className="text-lg">{c.emoji}</span>
+                    <span className="text-sm font-bold text-foreground">{c.label}</span>
+                </div>
+                {settings.tonightNote && (
+                    <p className="mt-2 text-xs text-muted-foreground">{settings.tonightNote}</p>
+                )}
+                <div className="mt-3 flex items-center justify-center gap-1.5 bg-primary/10 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20">
+                    {opAanvraag.linkLabel}
+                </div>
+            </Link>
+        );
+    }
 
     return (
         <button

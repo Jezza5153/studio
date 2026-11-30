@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { sharedOpenGraph } from "@/lib/site-metadata";
 import Link from "next/link";
 import {
-    getLeadStory,
     getPinnedItems,
     getLatestStories,
     getInstagramPosts,
@@ -16,7 +15,8 @@ import { LeadStoryHero } from "@/components/courant/LeadStoryHero";
 import { FrontPageGrid } from "@/components/courant/FrontPageGrid";
 import { TheLiveWall } from "@/components/courant/TheLiveWall";
 import { GuestHighlights } from "@/components/courant/GuestHighlights";
-import { buildEventsJsonLd } from "@/lib/event-jsonld";
+import { buildEventsJsonLd, eventVoorbij } from "@/lib/event-jsonld";
+import { opAanvraag, vandaagOpAanvraag } from "@/content/site-content";
 import { KerstdinerMelding } from "@/components/kerstdiner-melding";
 import { kerstdinerActief } from "@/content/kerstdiner";
 
@@ -46,9 +46,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AgendaPage() {
-    const [leadStory, pinnedItems, stories, igPosts, reviews, settings, feedPage] =
+    const [pinnedAlle, stories, igPosts, reviews, adminSettings, feedPage] =
         await Promise.all([
-            getLeadStory(),
             getPinnedItems(),
             getLatestStories(undefined, 20),
             getInstagramPosts(12),
@@ -56,6 +55,19 @@ export default async function AgendaPage() {
             getSettings(),
             getFeedPage(undefined, 1, 12),
         ]);
+
+    // Voorbije evenementen niet meer vastgepind in de ticker of als hoofdverhaal (VA-18):
+    // in de admin blijven ze gepind, maar ze zijn geen nieuws meer.
+    const pinnedItems = pinnedAlle.filter((item) => !eventVoorbij(item));
+    // Hoofdverhaal = nieuwste gepinde verhaal of persbericht (zoals getLeadStory), zonder voorbije events.
+    const leadStory = pinnedItems.find((item) => item.type === "MANUAL" || item.type === "PRESS") ?? null;
+
+    // Ma t/m wo zijn we alleen op aanvraag open: dan geldt de admin-status ("plek vrij, loop
+    // gerust binnen") niet. revalidate = 60, dus de dag klopt tot op een minuut.
+    const settings =
+        adminSettings && vandaagOpAanvraag()
+            ? { ...adminSettings, tonightStatus: "OP_AANVRAAG", tonightNote: opAanvraag.tekst }
+            : adminSettings;
 
     // Separate press items from stories
     const pressItems = stories.filter((s) => s.type === "PRESS");

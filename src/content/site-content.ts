@@ -130,6 +130,15 @@ export const openingHours = {
   bijgewerkt: "2026-11-30",
 };
 
+/**
+ * True op een dag zonder vaste openingstijden (nu ma t/m wo: op aanvraag), in Amsterdamse tijd.
+ * Dan geldt "vanavond plek vrij, loop gerust binnen" uit de admin niet (/agenda).
+ */
+export function vandaagOpAanvraag(now: Date = new Date()): boolean {
+  const dag = new Intl.DateTimeFormat("nl-NL", { weekday: "long", timeZone: "Europe/Amsterdam" }).format(now);
+  return openingHours.schedule.find((s) => s.day.toLowerCase() === dag.toLowerCase())?.time === OP_AANVRAAG;
+}
+
 export const homeContent = {
   hero: {
     headline: "De Tafelaar: Shared Dining Restaurant in Amersfoort",

@@ -52,6 +52,14 @@ export const TONIGHT_STATUS_CONFIG: Record<
         emoji: "🔴",
         tickerLabel: "🔴 Vanavond: helaas vol",
     },
+    // Geen admin-keuze: /agenda zet dit zelf op ma t/m wo (vandaagOpAanvraag in site-content).
+    OP_AANVRAAG: {
+        bg: "bg-secondary/40 border-border",
+        glow: "",
+        label: "Op aanvraag",
+        emoji: "⚪",
+        tickerLabel: "⚪ Vanavond: alleen op aanvraag, voor groepen",
+    },
 };
 
 // ─── Filter Tab Configs ───

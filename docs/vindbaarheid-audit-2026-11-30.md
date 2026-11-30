@@ -47,10 +47,47 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 23 | VA-12 | Buy-out + capacity block with prices | DONE 2026-11-30 | Jan Q1-Q5 | `groepen` object in site-content (62 zittend, 100 staand, terras 36, afhuren vanaf EUR 395 per dagdeel with vr/za op aanvraag, ma-wo no minimum, borrelarrangement Hollands EUR 8,50 / luxe EUR 10,50 p.p. per uur, 50% aanbetaling, annuleren tot een maand). Hub: facts table, opening line, cost FAQ, Service offers; 50-60 replaced by 62 on feestlocatie/bedrijfsdiner/prive-diner (meta, FAQ, body), prices in their cost FAQs, drinks on /bedrijfsdiner#kerstborrel and /borrel-amersfoort. Rest in VA-12b |
 | 23b | VA-12b | End time, reply promise, huiskamer, what EUR 395 covers | DONE 2026-11-30 | Jan Q1b, Q3b, Q5b, Q6 | `groepen.eindtijd` (zo laat als jullie willen, uiterlijk 01:00) in the hub table + FAQs on /feestlocatie and /prive-diner; `groepen.reactietijd` (binnen 1 dag) in the hub table and in GroepAanvraag on all 4 group pages; huiskamer = the whole restaurant (no extra row); `groepen.zaalhuur` (vanaf EUR 395 zaalhuur per dagdeel, eten en drinken komen erbij) in the hub table, opening line, cost FAQs, Service offer, /prive-diner and /bedrijfsdiner. Metas keep "vanaf EUR 395 per dagdeel" (length) |
 | 23c | VA-33 | Vacatures: "standaard vrije dagen" (Jan Q8) | DONE 2026-11-30 | Jan Q8 | 4 voordelen bullets, the "Standaard vrije dagen" card, the FAQ "Op welke dagen werk je", /vacatures and /vacatures/[slug] intro, home vacature teaser: no more "zaak dicht/gesloten" on ma-wo; "op aanvraag, voor groepen" instead |
+| 28 | VA-34 | /agenda: no "loop gerust binnen" on ma-wo | DONE 2026-11-30 (not pushed) | none | `vandaagOpAanvraag()` in site-content; on op-aanvraag days /agenda swaps the admin status for OP_AANVRAAG (ticker "Vanavond: alleen op aanvraag, voor groepen" + opAanvraag.tekst; Vanavond card links to /verhuur-en-groepen "Vraag een datum aan"). revalidate 60 s, so the day is right within a minute |
+| 29 | VA-35 | /agenda: past events out of the ticker and top story | DONE 2026-11-30 (not pushed) | none | pinned items filtered with eventVoorbij(); top story = newest pinned MANUAL/PRESS that is not past (was getLeadStory). Dev: ticker without Eten met Peter / Moederdag; past articles stay in the list below with their dates |
 | 24 | VA-21b | Parking advice + menu season date | WAIT-JEREMY | Jeremy Q-A, Q-B | |
 | 25 | VA-19b | Publish the kerstmenu | WAIT-JEREMY | Jeremy Q-C | |
 | 26 | VA-30 | Merge weak landing pages (301) + footer to ~6 links | WAIT-DATE | Dec core update done + Jeremy Q-D | |
 | 27 | P-01..P-09 | Re-score key pages to 95, one page per iteration | DONE 2026-11-30 | after rows 1-21 | P-01 /verhuur-en-groepen 78 -> 88 (title "Restaurant afhuren & groepen", description 152 chars, facts table, honest alts); blocked at 88 on Jan Q1-Q6 and group quotes (e02dd87). P-02 /bedrijfsdiner 82 -> 88 (H1 with Amersfoort, description with kerstborrel + ma-wo, hours from site-content instead of hardcoded, real zaal photo); blocked on Jan Q1-Q6, Jeremy Q-A (parking), group quotes (8e8bda4). P-03 /feestlocatie 69 -> 84 (title 54 chars, H1 "Feestlocatie in Amersfoort", facts-first opening line, hours from site-content, real reception photo); blocked on Jan Q1-Q6, Q-A, group quotes (747345e). P-04 /prive-diner 75 -> 83 ("Privé" with accent in title/H1/FAQ/body, H1 with Amersfoort, facts-first description, hours from site-content, zaal photo shared with /bedrijfsdiner); blocked on Jan Q1-Q6 (hire terms: this page should own "besloten diner" with its own terms), Q-A, a photo of its own, group quotes. Note: public/pics/verhuur1-4.jpg are social graphics with text overlays, unused, not fit as page photos (a42caa5). P-05 /openingstijden 90 -> 96 (DONE at 95+: every hours mention incl. meta, FAQ JSON-LD and body built from site-content; "Bijgewerkt op" date from openingHours.bijgewerkt; facade photo in the location card) (e8e5def). P-06 /contact 86 -> 91 (4 section titles were <div> CardTitles, now real h2s; facade photo in Bereikbaarheid; "Bijgewerkt op" under the hours); blocked on Jan Q7 (FAQ still says "reserveer meerdere tafels" for groups), Q-A parking, Q-E email (6c694e6). P-07 /reserveren 74 -> 91 (H1 with Amersfoort; opening line = hours + offerte link, widget text moved to the fallback box; hours card and FAQ from site-content; h3 card titles; groups section links to the offerte form; breadcrumb; "Bijgewerkt op"); blocked on Jan Q7 ("2 tot 100 personen" online in meta/description) (0d0dede). P-08 / 88 -> 94 (hero subhead now facts-first: "Shared dining op de Kamp 8...: open do t/m zo..., ma t/m wo op aanvraag voor groepen"; FAQ hours from site-content; "Ruimte verhuur" card says ma t/m wo op aanvraag instead of "in overleg"); last point = title 64 chars, left alone on purpose (homepage title change = ranking bet, after the December core update) (b0af892). P-09 /menu 92 -> 94 (H1 'Menukaart van De Tafelaar in Amersfoort', description 152 chars with Chef's Choice); blocked on Jeremy Q-B ('Menu bijgewerkt: voorjaar 2026' vs 'Nu op tafel: herfst'). All 9 pages scored: 1 at 95+, the rest blocked on answers listed per page |
+
+## Final audit 30 Nov 2026 (after PR #32 went live)
+
+**Checked live (www.tafelaaramersfoort.nl):** all 45 sitemap pages answer 200; robots.txt lets all 15
+search and AI crawlers in; http and non-www go to https://www; the 66 internal links on those pages
+answer 200 (`/review` and `/tripadvisor` are 307s on purpose); no "gesloten" for ma-wo, no "50-60", no
+old group rule in code or `public/`; group pages show Jan's numbers and the quote form with group
+fields (RESEND key is set in production); `/updates/<unknown>` 404, `/filosofie` 308, `/lunch` 307 to
+`/menu` (no lunch since Oct 2026), sitemap 45 URLs with real dates; IndexNow sent 9 URLs (200).
+Hours written out by hand on landing pages (borrel, romantisch, vegetarisch, flint, buurtgids,
+restaurant-centrum, nieuw-restaurant, vacatures, ophalen) all match `site-content.ts`, but they do not
+read it: if the hours change, grep `17:00` and `15:00` (or do VA-30 first).
+
+**Found and fixed in code** (branch `claude/agenda-actueel`, rows 28-29):
+- VA-34 /agenda said "Vanavond: plek vrij! Loop gerust binnen" on Mondays (admin status, shown every
+  day).
+- VA-35 /agenda pinned past events in the ticker (Eten met Peter 11 May, Moederdag high tea 10 May)
+  and led with Eten met Peter as the top story.
+
+**Found, needs people (not code):**
+- F-1 `/updates/makkelijke-maandag` (database) says "Iedere eerste maandag van de maand ... Makkelijke
+  Maandag", daghap EUR 10. Does it still run? If not: edit or unpublish it in the admin.
+- F-2 After VA-35 the /agenda top story is the "De Rijsttafelaar" recap (February): pin a current
+  item in the admin (kerstdiner, nieuwjaarsborrel).
+- F-3 Instagram wall on /agenda: 4 of 5 behold.pictures images answer 403 (broken images). Check the
+  Behold feed and the Instagram ingest.
+- F-4 Kerstmenu (VA-19b, Q-C): `/kerstdiner-amersfoort` has dates, times and prices but no menu, 24
+  days before Christmas.
+- F-5 15 pages have titles over 65 characters (landing pages and articles), `/kerstdiner` a 178-char
+  description. Google rewrites long titles; leave the landing pages to VA-30.
+
+**Housekeeping:** the main checkout (branch `mockups`, 102 commits behind main, with uncommitted work
+that is not from this audit) has an untracked symlink `.claude/commands/vindbaarheid-loop.md` to this
+worktree and two worktree configs in `.claude/launch.json`. The command is in main now: delete the
+symlink and those two configs when this worktree is removed or that checkout moves to main.
 
 ## Item cards
 
