@@ -63,7 +63,7 @@ function faqJsonLd() {
 
 import Image from "next/image";
 import Link from "next/link";
-import { contactDetails } from "@/content/site-content";
+import { GroepAanvraag } from "@/components/groep-aanvraag";
 import {
   Card,
   CardContent,
@@ -81,7 +81,6 @@ import {
   Wine,
   Beer,
   Coffee,
-  Phone,
   Clock,
   ShieldCheck,
 } from "lucide-react";
@@ -106,7 +105,7 @@ export default function VerhuurEnGroepenPage() {
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
             De Tafelaar op de Kamp in Amersfoort is te huur voor groepen en feesten:{" "}
             <strong>50 tot 60 gasten zittend, tot 100 staand</strong>. Ma t/m wo{" "}
-            <Link href="#plan-je-groepsevent" className="text-foreground underline underline-offset-4">op aanvraag</Link>,
+            <Link href="#offerte" className="text-foreground underline underline-offset-4">op aanvraag</Link>,
             Chef&apos;s Choice vanaf 7 personen voor €48 p.p. Overdag of in de avond, zakelijk of
             privé: in overleg is veel mogelijk.
           </p>
@@ -246,32 +245,8 @@ export default function VerhuurEnGroepenPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section id="plan-je-groepsevent" className="scroll-mt-24">
-          <Card className="border-2 border-foreground overflow-hidden">
-            <div className="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h2 className="font-headline text-2xl font-extrabold sm:text-3xl md:text-4xl">
-                  Plan je groepsevent bij De Tafelaar
-                </h2>
-                <p className="text-base sm:text-lg text-foreground/90 mt-2">
-                  Laat ons weten welke datum je in gedachten hebt en het aantal personen.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/contact?onderwerp=groep#bericht" prefetch={false}>
-                  <Button className="">Contactformulier</Button>
-                </Link>
-                <Button asChild variant="outline" className="">
-                  <a href={`tel:${contactDetails.phone.replace(/[^\d+]/g, "")}`}>
-                    <Phone className="mr-2 h-4 w-4" />
-                    Bel ons
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </Card>
-        </section>
+        {/* Groepsaanvraag: formulier met datum, gasten, gelegenheid (VA-11b), anker #offerte */}
+        <GroepAanvraag titel="Plan je groepsevent bij De Tafelaar" />
 
         {/* Visible FAQ */}
         <section className="mt-12">

@@ -35,9 +35,16 @@ function Veldfout({ id, children }: { id: string; children?: string }) {
 }
 
 /** Contactformulier: verstuurt via /api/contact (Resend). Zonder e-mailadres op de pagina, dus minder spam. */
-export function ContactForm({ telefoon }: { telefoon: string }) {
+export function ContactForm({
+  telefoon,
+  onderwerpStandaard = "vraag",
+}: {
+  telefoon: string;
+  /** Onderwerp waarmee het formulier opent, bijv. "groep" op de groepspagina's. ?onderwerp= in de URL wint. */
+  onderwerpStandaard?: ContactOnderwerp;
+}) {
   const startedAt = useRef(0);
-  const [onderwerp, setOnderwerp] = useState<ContactOnderwerp>("vraag");
+  const [onderwerp, setOnderwerp] = useState<ContactOnderwerp>(onderwerpStandaard);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [flexibel, setFlexibel] = useState(false);

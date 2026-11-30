@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, Users, Utensils } from "lucide-react";
-import { ReserveerButton } from "@/components/reserveer-button";
+import { GroepAanvraag } from "@/components/groep-aanvraag";
 import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
 
 // Vanaf september gaat het om de nieuwjaarsborrel van volgend jaar (de pagina ververst elk uur).
@@ -139,7 +139,9 @@ export default async function BedrijfsdinerAmersfoortPage() {
 
                     {/* CTA */}
                     <div className="mt-8 text-center">
-                        <ReserveerButton size="lg" className="shadow-sm" label="Reserveer voor je bedrijfsdiner" />
+                        <Link href="#offerte">
+                            <Button size="lg" className="shadow-sm">Offerte aanvragen</Button>
+                        </Link>
                     </div>
                 </section>
 
@@ -239,6 +241,9 @@ export default async function BedrijfsdinerAmersfoortPage() {
                     </Card>
                 </section>
 
+                {/* Groepsaanvraag: formulier met datum, gasten, gelegenheid (VA-11b) */}
+                <GroepAanvraag />
+
                 {/* FAQ */}
                 <section className="max-w-3xl mx-auto mb-12">
                     <h2 className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-6 text-center">
@@ -272,7 +277,7 @@ export default async function BedrijfsdinerAmersfoortPage() {
                                 Catering
                             </Button>
                         </Link>
-                        <Link href="/contact">
+                        <Link href="/contact?onderwerp=groep#bericht" prefetch={false}>
                             <Button variant="outline" className="">
                                 Neem contact op
                             </Button>
