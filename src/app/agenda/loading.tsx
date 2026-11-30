@@ -1,3 +1,6 @@
+// Courant-skelet (masthead + ticker) voor /agenda. Stond eerst in de root van app/, maar daar liet
+// het elke route streamen voordat notFound() kon draaien: onbekende /updates/<slug> gaven 200 in
+// plaats van 404, en artikeltekst kwam in verborgen blokken na de footer (VA-16).
 export default function Loading() {
     return (
         <div className="animate-pulse">
