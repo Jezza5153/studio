@@ -27,8 +27,8 @@ The readable report for people is the Claude Doc "De Tafelaar: vindbaarheid audi
 | 3 | VA-14b | /openingstijden: hours in the first 200 chars | DONE 2026-11-30 072a8a1 | none | sentence under the H1 built from openingHours.compact: do, vr-za, zo hours + ma t/m wo op aanvraag |
 | 4 | VA-14c | /contact: address, postcode, phone, email up top | DONE 2026-11-30 3b1246f | none | address with postcode + phone (tel link) under the H1, from contactDetails; email stays out of raw HTML on purpose (ObfuscatedEmail, anti-spam): see Q-E |
 | 5 | VA-14d | /bedrijfsdiner: facts in the first 200 chars | DONE 2026-11-30 a3f2b90 | none | "Op zoek naar...?" opener replaced: 50-60 zittend, 100 staand, Chef's Choice EUR 48, ma t/m wo op aanvraag (H1 without Amersfoort: for P-02) |
-| 6 | VA-14e | /prive-diner: facts in the first 200 chars | DONE 2026-11-30 | none | opener now: huur De Tafelaar af, 50-60 zittend, 100 staand, ma t/m wo op aanvraag, Chef's Choice EUR 48 |
-| 7 | VA-13 | Kerstborrel / personeelsfeest / nieuwjaarsborrel sections | TODO | before 15 Dec 2026 | |
+| 6 | VA-14e | /prive-diner: facts in the first 200 chars | DONE 2026-11-30 e24b3ce | none | opener now: huur De Tafelaar af, 50-60 zittend, 100 staand, ma t/m wo op aanvraag, Chef's Choice EUR 48 |
+| 7 | VA-13 | Kerstborrel / personeelsfeest / nieuwjaarsborrel sections | DONE 2026-11-30 | before 15 Dec 2026 | /bedrijfsdiner#kerstborrel: borrel EUR 12,50 (menu), Chef's Choice EUR 48 + wine EUR 28, 50-60/100, ma-wo op aanvraag, 24 & 25 Dec kerstdiner line only while active; "Nieuwjaarsborrel <year>" computed; hub links to it. No WKR claim on the site (tax advice) |
 | 8 | VA-11a | Group fields in the contact form + API | TODO | none | |
 | 9 | VA-11b | Enquiry form + "Offerte aanvragen" on the 4 group pages | TODO | after VA-11a | |
 | 10 | VA-16 | Soft 404 + hidden article text (root loading.tsx) | TODO | none | |

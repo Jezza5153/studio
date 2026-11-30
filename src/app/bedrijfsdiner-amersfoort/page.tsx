@@ -6,6 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, Users, Utensils } from "lucide-react";
 import { ReserveerButton } from "@/components/reserveer-button";
+import { KERSTDINER_PAD, kerstdiner, kerstdinerActief } from "@/content/kerstdiner";
+
+// Vanaf september gaat het om de nieuwjaarsborrel van volgend jaar (de pagina ververst elk uur).
+function nieuwjaarsJaar() {
+    const nu = new Date();
+    return nu.getMonth() >= 8 ? nu.getFullYear() + 1 : nu.getFullYear();
+}
 
 export const dynamic = "force-static";
 export const revalidate = 3600; // Google rating/review count refresh hourly (synced by /api/cron/ingest-reviews)
@@ -170,6 +177,64 @@ export default async function BedrijfsdinerAmersfoortPage() {
                                 {g.ratingText} op Google en {g.countText} reviews is De Tafelaar een van de best
                                 beoordeelde restaurants in Amersfoort. We zijn open op donderdag en zondag vanaf 17:00 en op vrijdag en zaterdag vanaf 15:00.
                             </p>
+                        </div>
+                    </Card>
+                </section>
+
+                {/* Seizoen: kerstborrel, personeelsfeest, nieuwjaarsborrel. Alleen feiten die al op de
+                    site staan (menu, capaciteit, ma t/m wo op aanvraag); geen nieuwe prijzen of data. */}
+                <section id="kerstborrel" className="max-w-3xl mx-auto mb-12 scroll-mt-24">
+                    <Card className="border-2 border-foreground p-6 sm:p-8">
+                        <h2 className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mb-4">
+                            Kerstborrel en personeelsfeest in Amersfoort
+                        </h2>
+                        <div className="space-y-4 text-muted-foreground">
+                            <p>
+                                Vier de kerstborrel of het personeelsfeest aan lange tafels met gerechten om
+                                te delen. We ontvangen 50 tot 60 collega&apos;s zittend, of tot 100 voor een
+                                staande borrel.
+                            </p>
+                            <ul className="list-disc space-y-2 pl-5">
+                                <li>
+                                    <strong className="text-foreground">Borrel:</strong> Lekker Borrelen, een
+                                    charcuterie- en kaasplank voor €12,50 p.p.
+                                </li>
+                                <li>
+                                    <strong className="text-foreground">Diner:</strong> de Chef&apos;s Choice
+                                    voor €48 p.p. vanaf 7 personen, met een wijnarrangement voor €28 p.p.
+                                </li>
+                                <li>
+                                    <strong className="text-foreground">De hele zaak voor jullie:</strong> op
+                                    maandag t/m woensdag openen we op aanvraag speciaal voor jullie team.
+                                </li>
+                                {kerstdinerActief() && (
+                                    <li>
+                                        Op {kerstdiner.datumsKort} serveren we alleen het{" "}
+                                        <Link href={KERSTDINER_PAD} className="text-foreground underline underline-offset-4">
+                                            kerstdiner
+                                        </Link>
+                                        .
+                                    </li>
+                                )}
+                            </ul>
+                        </div>
+                        <h2 className="font-headline text-2xl font-extrabold sm:text-3xl tracking-tight mt-8 mb-4">
+                            Nieuwjaarsborrel {nieuwjaarsJaar()}
+                        </h2>
+                        <div className="space-y-4 text-muted-foreground">
+                            <p>
+                                Begin het nieuwe jaar met je team of je relaties. Voor een nieuwjaarsborrel
+                                kun je kiezen uit dezelfde borrel- en dineropties. Op maandag t/m woensdag
+                                openen we op aanvraag speciaal voor jullie.
+                            </p>
+                        </div>
+                        <div className="mt-6 flex flex-wrap gap-3">
+                            <Link href="/contact?onderwerp=groep#bericht" prefetch={false}>
+                                <Button>Vraag een datum aan</Button>
+                            </Link>
+                            <Link href="/menu">
+                                <Button variant="outline">Bekijk de kaart</Button>
+                            </Link>
                         </div>
                     </Card>
                 </section>

@@ -152,6 +152,14 @@ export default function VerhuurEnGroepenPage() {
               eigen smaak heeft. We stemmen graag af op jullie wensen en eventuele dieet- of
               allergie-informatie.
             </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Kerstborrel, personeelsfeest of nieuwjaarsborrel met je team? Bekijk de mogelijkheden
+              voor{" "}
+              <Link href="/bedrijfsdiner-amersfoort#kerstborrel" className="text-foreground underline underline-offset-4">
+                een kerstborrel of bedrijfsdiner
+              </Link>
+              .
+            </p>
           </div>
 
           {/* HERO IMAGE */}
