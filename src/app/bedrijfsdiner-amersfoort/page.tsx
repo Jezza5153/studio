@@ -80,9 +80,10 @@ export default async function BedrijfsdinerAmersfoortPage() {
                         Bedrijfsdiner bij De Tafelaar
                     </h1>
                     <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-                        Op zoek naar een locatie voor een bedrijfsdiner in Amersfoort? De Tafelaar
-                        biedt shared dining voor teams en relaties. Informeel, smaakvol en centraal
-                        op de Kamp.
+                        Bedrijfsdiner in Amersfoort voor teams en relaties: 50 tot 60 gasten
+                        zittend, tot 100 staand. Chef&apos;s Choice vanaf 7 personen voor €48 p.p.
+                        Ma t/m wo op aanvraag, dan openen we speciaal voor jullie team. Informeel,
+                        smaakvol en centraal op de Kamp.
                     </p>
                 </header>
 
