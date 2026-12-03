@@ -311,7 +311,10 @@ export default async function Home() {
               </dl>
 
               <p className="mt-4 max-w-[60ch] text-sm text-muted-foreground">
-                {kerstdiner.alleenKerstmenu} Het menu maken we binnenkort bekend.
+                {kerstdiner.alleenKerstmenu} {kerstdiner.menuKort}{" "}
+                <Link href={`${KERSTDINER_PAD}#kerstmenu`} className="font-semibold text-foreground underline underline-offset-4">
+                  Bekijk het hele kerstmenu
+                </Link>
               </p>
               <div className="mt-6 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
                 <ReserveerButton size="lg" className="w-full sm:w-auto" label="Reserveer je kersttafel" />

@@ -36,10 +36,50 @@ export const kerstdiner = {
   wijnarrangement: 35,
   wijnarrangementTekst: "inclusief champagne bij ontvangst",
   alleenKerstmenu: "Op 24 en 25 december serveren we alleen het kerstmenu, niet de gewone kaart.",
-  // Het menu volgt nog. Zolang het er niet is, toont de pagina deze tekst.
+  // Zolang `kerstmenu` hieronder leeg is, toont de pagina deze tekst in plaats van het menu.
   menuVolgt: "We leggen de laatste hand aan het kerstmenu. Zodra het klaar is, lees je hier wat er op tafel komt.",
+  // Korte samenvatting voor het kerstblok op de voorpagina.
+  menuKort:
+    "Op het menu onder meer misozalm, ravioli met rundvlees en wildstoof van hert, en tiramisu die onze chefs aan tafel serveren. Er is een vegetarisch alternatief.",
+  dieetwensen:
+    "Vegetarisch, een allergie of een andere dieetwens? Geef het door bij je reservering, dan houdt de keuken er rekening mee.",
   foto: {
     src: "/pics/huiskamer-vol.jpg",
     alt: "Gasten proosten bij kaarslicht in de volle huiskamer van De Tafelaar op de Kamp in Amersfoort",
   },
 } as const;
+
+export type Gang = {
+  naam: string;
+  gerechten: readonly string[];
+  /** Extra regel onder de gerechten, zoals bij het dessert. */
+  toelichting?: string;
+  /** Alleen bij gangen met een vegetarisch alternatief. */
+  vegetarisch?: readonly string[];
+};
+
+/** Kerstmenu 2026, zoals de keuken het aanleverde (3 december 2026). Leeg = pagina toont `menuVolgt`. */
+export const kerstmenu: readonly Gang[] = [
+  { naam: "Amuse", gerechten: ["Truffeleitje"] },
+  {
+    naam: "Voorgerecht",
+    gerechten: ["Carpaccio", "Misozalm", "Brood van ’t Lokaal met beurre noisette"],
+    vegetarisch: ["Pastinaaksalade", "Bietencarpaccio", "Brood van ’t Lokaal met beurre noisette"],
+  },
+  {
+    naam: "Tussengerecht",
+    gerechten: ["Ravioli met rundvlees, duxelles en hazelnoten"],
+    vegetarisch: ["Ravioli met ricotta en hazelnoten"],
+  },
+  {
+    naam: "Hoofdgerecht",
+    gerechten: ["Wildstoof van hert"],
+    vegetarisch: ["Champignonragout"],
+  },
+  { naam: "Pre-dessert", gerechten: ["Cassis & vanille"] },
+  {
+    naam: "Dessert",
+    gerechten: ["Huisgemaakte tiramisu"],
+    toelichting: "Aan tafel geserveerd door onze chefs.",
+  },
+];

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ReserveerButton } from "@/components/reserveer-button";
 import { Kicker, SectionLabel } from "@/components/compositie";
 import { FaqList } from "@/components/faq-list";
-import { kerstdiner, kerstdinerActief, KERSTDINER_PAD } from "@/content/kerstdiner";
+import { kerstdiner, kerstdinerActief, kerstmenu, KERSTDINER_PAD } from "@/content/kerstdiner";
 import { contactDetails } from "@/content/site-content";
 
 export const dynamic = "force-static";
@@ -57,6 +57,39 @@ const metadata: Metadata = {
   ],
 };
 
+// "Carpaccio, Misozalm en Brood" -> "carpaccio, misozalm en brood", voor lopende zinnen in de FAQ.
+function opsomming(gerechten: readonly string[]): string {
+  const klein = gerechten.map((g) => g.charAt(0).toLowerCase() + g.slice(1));
+  return klein.length > 1 ? `${klein.slice(0, -1).join(", ")} en ${klein[klein.length - 1]}` : klein[0];
+}
+
+function gangTekst(naam: string, gerechten: readonly string[], toelichting?: string): string {
+  const extra = toelichting ? `, ${opsomming([toelichting.replace(/\.$/, "")])}` : "";
+  return `${naam}: ${opsomming(gerechten)}${extra}.`;
+}
+
+const vegetarischeGangen = kerstmenu.filter((gang) => gang.vegetarisch);
+
+const menuFaqs =
+  kerstmenu.length > 0
+    ? [
+        {
+          question: "Wat staat er op het kerstmenu?",
+          answer: kerstmenu.map((g) => gangTekst(g.naam, g.gerechten, g.toelichting)).join(" "),
+        },
+        ...(vegetarischeGangen.length > 0
+          ? [
+              {
+                question: "Is er een vegetarisch kerstmenu?",
+                answer: `Ja. Voor het ${opsomming(vegetarischeGangen.map((g) => g.naam))} is er een vegetarisch alternatief. ${vegetarischeGangen
+                  .map((g) => gangTekst(g.naam, g.vegetarisch ?? []))
+                  .join(" ")} Geef bij je reservering door dat je vegetarisch eet, dan houdt de keuken er rekening mee.`,
+              },
+            ]
+          : []),
+      ]
+    : [];
+
 const faqs = [
   {
     question: "Wanneer is het kerstdiner bij De Tafelaar?",
@@ -66,6 +99,7 @@ const faqs = [
     question: "Wat kost het kerstdiner?",
     answer: `Het kerstmenu kost €${kerstdiner.prijs} per persoon. Voor €${kerstdiner.wijnarrangement} per persoon komt daar een wijnarrangement bij, ${kerstdiner.wijnarrangementTekst}.`,
   },
+  ...menuFaqs,
   {
     question: "Kan ik op kerstavond of eerste kerstdag ook van de gewone kaart eten?",
     answer: "Nee, op 24 en 25 december serveren we alleen het kerstmenu, niet de gewone kaart.",
@@ -254,13 +288,56 @@ export default function KerstdinerPage() {
       </section>
 
       {/* ================= HET KERSTMENU ================= */}
-      <section className="container mx-auto px-4 pb-20 sm:px-6 md:px-8" aria-labelledby="menu-title">
+      <section id="kerstmenu" className="container mx-auto scroll-mt-24 px-4 pb-20 sm:px-6 md:px-8" aria-labelledby="menu-title">
         <SectionLabel id="menu-title" balk="salie">
           Het kerstmenu
         </SectionLabel>
-        <div className="max-w-[760px] border-l-[10px] border-primary bg-white px-6 py-6 text-[15.5px] text-muted-foreground md:px-8">
-          <p>{kerstdiner.menuVolgt}</p>
-        </div>
+        {kerstmenu.length > 0 ? (
+          <div className="max-w-[860px]">
+            <div className={KAART}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-foreground bg-secondary px-6 py-4 md:px-8">
+                <p className="font-headline text-[19px] font-extrabold">Kerstmenu De Tafelaar</p>
+                <p className="text-sm font-semibold">€{kerstdiner.prijs} per persoon</p>
+              </div>
+              <ol>
+                {kerstmenu.map((gang) => (
+                  <li
+                    key={gang.naam}
+                    className="grid grid-cols-1 gap-x-8 gap-y-2 border-b border-dashed border-border px-6 py-5 last:border-b-0 sm:grid-cols-[150px_1fr] md:px-8"
+                  >
+                    <h3 className="pt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{gang.naam}</h3>
+                    <div>
+                      <ul className="space-y-1 font-headline text-[19px] font-bold leading-snug">
+                        {gang.gerechten.map((gerecht) => (
+                          <li key={gerecht}>{gerecht}</li>
+                        ))}
+                      </ul>
+                      {gang.toelichting ? <p className="mt-1 text-[15px] text-muted-foreground">{gang.toelichting}</p> : null}
+                      {gang.vegetarisch ? (
+                        <div className="mt-3 border-l-4 border-green-600 pl-3">
+                          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                            <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-green-600 ring-1 ring-black/15" />
+                            Vegetarisch alternatief
+                          </p>
+                          <ul className="mt-1 space-y-0.5 text-[16px] font-medium">
+                            {gang.vegetarisch.map((gerecht) => (
+                              <li key={gerecht}>{gerecht}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="mt-6 max-w-[70ch] text-[15px] text-muted-foreground">{kerstdiner.dieetwensen}</p>
+          </div>
+        ) : (
+          <div className="max-w-[760px] border-l-[10px] border-primary bg-white px-6 py-6 text-[15.5px] text-muted-foreground md:px-8">
+            <p>{kerstdiner.menuVolgt}</p>
+          </div>
+        )}
       </section>
 
       {/* ================= RESERVEREN ================= */}
