@@ -6,6 +6,16 @@ import { safeText } from "@/lib/sanitize";
 // Triggered by Vercel/Railway cron, protected by CRON_SECRET
 const BEHOLD_FEED_URL = "https://feeds.behold.so/iUbmvQA9aGjYOxLLqttW";
 
+// Instagram-posts die niet op de site mogen, bijvoorbeeld door een fout in tekst of beeld.
+// Ze worden overgeslagen (ook in de fotocarrousel) en bij elke run uit de database gehaald.
+// Het id is het getal uit de slug "ig-<id>". Weghalen als de post niet meer op Instagram staat
+// of verbeterd is.
+const VERBORGEN_POSTS = new Set([
+    // Kerstmenu van 4 december 2026: tekst en beeld zeggen "vanaf 20.30 uur", de tweede tafel
+    // begint om 20:15. Wordt vervangen door een nieuwe post met de juiste tijd.
+    "18197942584393528",
+]);
+
 async function handleIngest(request: Request) {
     const authHeader = request.headers.get("authorization");
     if (authHeader !== `Bearer ${process.env.CRON_SECRET?.trim()}`) {
@@ -13,6 +23,11 @@ async function handleIngest(request: Request) {
     }
 
     try {
+        // Eerst, zodat een verborgen post ook verdwijnt als Behold even niet bereikbaar is.
+        const { count: verborgen } = await prisma.feedItem.deleteMany({
+            where: { slug: { in: [...VERBORGEN_POSTS].map((id) => `ig-${id}`) } },
+        });
+
         const res = await fetch(BEHOLD_FEED_URL, { next: { revalidate: 0 } });
 
         if (!res.ok) {
@@ -22,7 +37,7 @@ async function handleIngest(request: Request) {
         }
 
         const data = await res.json();
-        const posts = data.posts || [];
+        const posts = (data.posts || []).filter((p: any) => !VERBORGEN_POSTS.has(String(p.id)));
 
         // Refresh the guest-highlights carousel photos FIRST, derived directly
         // from the live feed (not from DB writes). This must not be blocked by a
@@ -107,7 +122,7 @@ async function handleIngest(request: Request) {
             }
         }
 
-        return NextResponse.json({ success: true, upserted, failed, photosRefreshed: photoUrls.length });
+        return NextResponse.json({ success: true, upserted, failed, verborgen, photosRefreshed: photoUrls.length });
     } catch (err) {
         console.error("Instagram ingestion error:", err);
         return NextResponse.json({ error: "Ingestion failed" }, { status: 500 });

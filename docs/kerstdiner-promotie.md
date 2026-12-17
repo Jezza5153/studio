@@ -62,6 +62,23 @@ niets aan de pagina.
 >
 > #kerstdiner #kerstdineramersfoort #amersfoort #kerstinamersfoort #uiteteninamersfoort #detafelaar
 
+## Instagram: menupost opnieuw plaatsen (tijd verbeterd)
+
+De menupost van 4 december (instagram.com/p/Dgh9Rp5DGD7) zei in tekst en beeld "vanaf 20.30 uur";
+de tweede tafel begint om **20:15**. De site laat die post niet meer zien (zie
+`VERBORGEN_POSTS` in `src/app/api/cron/ingest-instagram/route.ts`).
+
+1. Oude post verwijderen op Instagram (een foto in een bestaande post kun je niet vervangen).
+2. Nieuwe post met `docs/kerstmenu-instagram.jpg` (1080×1350, zelfde menu, "vanaf 20.15 uur") en deze tekst:
+
+> Kom je met kerst bij ons eten? 🎄 Op 24 en 25 december koken we ons kerstmenu. Van een truffeleitje tot huisgemaakte tiramisu die we aan tafel serveren. Eet je vega? Kan ook hoor!
+>
+> Je kunt op beide dagen aanschuiven van 17.30 tot 20.00 uur of vanaf 20.15 uur.
+>
+> Bekijk het menu op de foto en reserveer op tijd via tafelaaramersfoort.nl. Tot aan tafel!
+
+De nieuwe post komt binnen 6 uur vanzelf op `/agenda`. Na kerst mag het id uit `VERBORGEN_POSTS`.
+
 ## Facebook
 
 > Kerst aan tafel bij De Tafelaar 🎄

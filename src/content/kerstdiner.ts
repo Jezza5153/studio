@@ -74,7 +74,7 @@ export const kerstmenu: readonly Gang[] = [
   {
     naam: "Hoofdgerecht",
     gerechten: ["Wildstoof van hert"],
-    vegetarisch: ["Champignonragout"],
+    vegetarisch: ["Bospaddenstoelenragout"],
   },
   { naam: "Pre-dessert", gerechten: ["Cassis & vanille"] },
   {
